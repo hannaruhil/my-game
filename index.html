@@ -188,6 +188,51 @@ body.has-ai span.ai-only,body.has-ai button.ai-only{display:inline-flex}
 }
 @media (max-width:520px){.timeline li{grid-template-columns:1fr}.msg{max-width:96%}}
 @media (prefers-reduced-motion:no-preference){.opt,.btn,nav.tabs button{transition:background .15s,border-color .15s}}
+/* english: toefl ibt */
+.subtabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin:20px 0 22px;scrollbar-width:none}
+.subtabs::-webkit-scrollbar{display:none}
+.subtabs button{flex:0 0 auto;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font:500 .88rem "Plus Jakarta Sans",sans-serif;padding:10px 11px 9px;cursor:pointer}
+.subtabs button:hover{color:var(--ink)}
+.subtabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.sub{display:none}.sub.on{display:block}
+.task-meta{font-size:.86rem;color:var(--muted);margin:-2px 0 14px}
+.doc{white-space:pre-wrap;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:.95rem;margin-bottom:14px}
+.passage{font-size:.97rem;max-height:52vh;overflow-y:auto;padding:14px 16px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
+.passage p{margin:0 0 .8em}.passage p:last-child{margin:0}
+.doc h4,.passage h4{margin:0 0 8px;font:600 .95rem Sora,sans-serif;white-space:normal}
+.ctest p{line-height:2.2;font-size:1rem}
+.gw{white-space:nowrap}
+.gap{font:inherit;color:var(--accent);background:transparent;border:0;border-bottom:1.5px solid var(--line2);border-radius:0;padding:0 1px;margin:0 1px;width:calc(var(--n)*1.25ch + 6px);letter-spacing:.06em}
+.gap:focus{outline:none;border-bottom-color:var(--accent);background:var(--soft)}
+.gap.right{color:var(--ok);border-bottom-color:var(--ok)}.gap.wrong{color:var(--bad);border-bottom-color:var(--bad)}
+.fix{font-size:.8rem;color:var(--ok);margin-left:3px}
+.slots{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:48px;padding:8px 10px;border:1px dashed var(--line2);border-radius:10px;margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid var(--line2);background:var(--surface2);color:var(--ink);border-radius:8px;padding:7px 11px;font:500 .93rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.chip:hover:not(:disabled){border-color:var(--accent)}
+.chip:disabled{cursor:default}
+.chip.given{border-style:dashed;background:transparent;color:var(--muted)}
+.blank{display:inline-block;width:54px;height:1.3em;border-bottom:1.5px solid var(--line2)}
+.speaker{font-size:.76rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+.transcript div+div{margin-top:6px}
+.hit{color:var(--ok)}.miss{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px}
+.wc{font-size:.85rem;color:var(--muted)}
+.rubric{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.rubric h3{margin-top:0}
+.rubric details.m{background:transparent;margin-top:10px}
+details.m .body h4{font:600 .95rem Sora,sans-serif;margin:18px 0 6px;color:var(--accent)}
+.bandrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:6px 0 10px}
+.bandrow div{background:var(--surface);padding:14px 16px}
+.bandrow b{display:block;font:600 1.7rem Sora,sans-serif;line-height:1.1}
+.bandrow span{font-size:.8rem;color:var(--muted)}
+.bandrow div:last-child b{color:var(--accent)}
+.week{margin-top:18px}.week:first-child{margin-top:0}
+.week h4{font:600 .95rem Sora,sans-serif;margin:0 0 4px;color:var(--accent)}
+.sess{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:.95rem}
+.sess:last-child{border-bottom:0}
+.sess input{flex:0 0 18px;margin-top:3px;width:18px;height:18px;accent-color:var(--accent)}
+.sess .n{flex:0 0 22px;font:600 .82rem Sora,sans-serif;color:var(--muted);margin-top:2px}
+.genrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
 </style>
 
 <div class="wrap">
@@ -505,45 +550,199 @@ body.has-ai span.ai-only,body.has-ai button.ai-only{display:inline-flex}
   <div class="card" data-quiz="snt"></div>
 </section>
 
-<!-- ============ TOEFL ============ -->
+<!-- ============ ENGLISH: TOEFL iBT ============ -->
 <section class="tab" id="tab-toefl">
   <div class="kicker">Dunia V · English Island</div>
-  <h2>English: setara TOEFL ITP</h2>
-  <p class="muted">Tes bahasa Inggris di SKB memakai skala 310–677, sama dengan skala TOEFL ITP. Karena itu, latihan di sini mengikuti tiga bagian ITP.</p>
-  <div data-materi="toefl">
-  <details class="m" data-id="tf1"><summary>Format TOEFL ITP</summary><div class="body">
-    <div class="tw"><table><tr><th>Bagian</th><th>Soal</th><th>Waktu</th></tr>
-    <tr><td>Listening Comprehension</td><td>50</td><td>±35 menit</td></tr>
-    <tr><td>Structure &amp; Written Expression</td><td>40</td><td>25 menit</td></tr>
-    <tr><td>Reading Comprehension</td><td>50</td><td>55 menit</td></tr></table></div>
-    <div class="tip">Untuk level B1, <b>Structure</b> adalah bagian yang paling cepat naik nilainya, karena polanya berulang. Kuasai 10 pola di bawah ini terlebih dahulu.</div>
-  </div></details>
-  <details class="m" data-id="tf2"><summary>10 pola Structure yang paling sering muncul</summary><div class="body">
-    <ol><li><b>Subject + verb:</b> setiap klausa wajib punya subjek dan kata kerja utama.</li>
-    <li><b>Kesesuaian subjek dan verb:</b> "The teacher, <i>along with</i> her students, <b>is</b>…". Frasa "along with/as well as" tidak mengubah subjek.</li>
-    <li><b>Inversi</b> setelah kata negatif di awal kalimat: "Rarely <b>have I</b> seen…", "Not only <b>does it</b>…".</li>
-    <li><b>Gerund vs infinitive:</b> enjoy/avoid/finish + -ing; want/decide/plan + to V.</li>
-    <li><b>Reduced clause:</b> "<b>Considered</b> the first…, Logo was…" (bentuk pasif yang dipendekkan).</li>
-    <li><b>Paralel:</b> "reading, writing, and <b>coding</b>", bukan "to code".</li>
-    <li><b>Perfect tense:</b> since + titik waktu, for + durasi.</li>
-    <li><b>Subjunctive:</b> "It is essential that he <b>follow</b>…" (kata kerja bentuk dasar).</li>
-    <li><b>Bentuk kata:</b> adjective vs adverb (careful/carefully), noun vs verb.</li>
-    <li><b>Jamak:</b> "one of the + plural noun".</li></ol>
-  </div></details>
+  <h2>TOEFL iBT intensif</h2>
+  <p class="muted">Latihan mengikuti format TOEFL iBT terbaru yang berlaku sejak 21 Januari 2026: empat section, sekitar 90 menit, skor band 1–6. Semua teks, audio, dan soal di sini orisinal.</p>
+  <div class="subtabs" role="tablist" aria-label="Bagian English">
+    <button role="tab" data-sub="plan">Program</button>
+    <button role="tab" data-sub="read">Reading</button>
+    <button role="tab" data-sub="listen">Listening</button>
+    <button role="tab" data-sub="write">Writing</button>
+    <button role="tab" data-sub="speak">Speaking</button>
+    <button role="tab" data-sub="mock">Mock test</button>
+    <button role="tab" data-sub="gram">Grammar ITP</button>
   </div>
-  <div class="sectionhead"><h2>Structure &amp; Written Expression</h2><span class="pill" id="cnt-struct"></span></div>
-  <div class="card" data-quiz="struct"></div>
-  <div class="sectionhead"><h2>Reading</h2></div>
-  <div class="card">
-    <h3>Passage: AI in the Classroom</h3>
-    <p id="passage" style="font-size:.97rem">Only a decade ago, artificial intelligence was a topic discussed mainly in university laboratories. Today, it appears in the apps that students use every day, from translation tools to video recommendations. As a result, many education systems have begun to treat AI literacy as a basic skill, much like reading or arithmetic. The aim is not to turn every child into an engineer. Rather, it is to help young people understand how these systems make decisions, where they can fail, and why their outputs should not be accepted without question.<br><br>
-    Teachers play a central role in this shift. A well-designed lesson might ask students to train a simple image classifier and then test it with pictures it has never seen. When the model makes surprising errors, students discover for themselves that an AI system is only as reliable as the data it learns from. This kind of hands-on discovery tends to be more memorable than a lecture. However, it requires teachers who are confident with the technology and who can guide discussions about fairness and privacy.</p>
-    <div data-quiz="reading"></div>
+
+  <!-- program -->
+  <div class="sub" id="sub-plan">
+    <div class="grid" id="ibStats"></div>
+    <div class="sectionhead"><h2>Format tes</h2><span class="small muted">Format ETS sejak 21 Jan 2026</span></div>
+    <div class="card">
+      <div class="tw"><table>
+        <tr><th>Section</th><th>Tipe tugas</th><th>Soal</th><th>Waktu</th></tr>
+        <tr><td><b>Reading</b></td><td>Complete the Words · Read in Daily Life · Read an Academic Passage</td><td>±50</td><td>±30 menit</td></tr>
+        <tr><td><b>Listening</b></td><td>Listen and Choose a Response · Listen to a Conversation · Listen to an Announcement · Listen to an Academic Talk</td><td>±47</td><td>±29 menit</td></tr>
+        <tr><td><b>Writing</b></td><td>Build a Sentence (10) · Write an Email (1) · Write for an Academic Discussion (1)</td><td>12</td><td>±23 menit</td></tr>
+        <tr><td><b>Speaking</b></td><td>Listen and Repeat (7) · Take an Interview (4)</td><td>11</td><td>±8 menit</td></tr>
+      </table></div>
+      <p class="small muted">Jumlah soal Reading dan Listening bisa sedikit berbeda karena kedua section ini adaptif. Waktu dasar totalnya sekitar 90 menit, dan ETS menyarankan menyiapkan sekitar 2 jam.</p>
+    </div>
+    <div data-materi="toefl">
+    <details class="m" data-id="ib1"><summary>Cara kerja skor dan tes adaptif</summary><div class="body">
+      <ul><li>Setiap section diberi skor <b>1–6</b> dengan kelipatan 0,5. Skor total adalah rata-rata empat section, dibulatkan ke 0,5 terdekat.</li>
+      <li>Selama masa transisi, laporan skor juga memuat <b>skor pembanding skala lama 0–120</b>. Contoh dari ETS: 100 ≈ 5; 90 ≈ 4,5; 80 ≈ 4; 70 ≈ 3,5.</li>
+      <li>Reading dan Listening bersifat <b>adaptif</b>: hasilmu di bagian pertama menentukan tingkat kesulitan bagian berikutnya. Kerjakan soal-soal awal dengan teliti.</li>
+      <li>Dibanding format lama, teks dan audionya jauh lebih pendek, tetapi soalnya lebih banyak. Kecepatan dan konsistensi jadi lebih penting daripada daya tahan.</li></ul>
+      <div class="tip">Band di aplikasi ini adalah <b>perkiraan kasar</b> dari persentase jawaban benar, bukan konversi resmi ETS. Pakai untuk melihat perkembanganmu dari minggu ke minggu.</div>
+    </div></details>
+    </div>
+    <div class="sectionhead"><h2>Program intensif 4 minggu</h2><span class="small muted">+15 XP per sesi</span></div>
+    <div class="card">
+      <p class="small muted" style="margin-top:0">Satu sesi sekitar 45 menit, lima sesi per minggu. Centang setelah selesai.</p>
+      <div id="ibPlan"></div>
+    </div>
+    <div class="card">
+      <h3>Rutinitas harian 15 menit</h3>
+      <ul><li><b>5 menit shadowing.</b> Putar tiga kalimat Listen and Repeat, tirukan bersamaan, lalu ucapkan sendiri.</li>
+      <li><b>5 menit kosakata.</b> Ambil lima kata atau frasa baru dari bacaan, lalu tulis masing-masing dalam kalimatmu sendiri.</li>
+      <li><b>5 menit produksi.</b> Ngobrol di Kafe Chat, atau tulis tiga kalimat opini tentang topik pendidikan.</li></ul>
+    </div>
+    <div class="tip"><b>Catatan penting.</b> Skala tes Bahasa Inggris SKB (310–677) adalah skala <b>TOEFL ITP</b>, bukan iBT. Bagian ini mengikuti format iBT seperti permintaanmu, dan tab Grammar ITP tetap ada karena grammar adalah fondasi keduanya. Cek lagi jenis tes yang dipakai di pengumuman resmi.</div>
   </div>
-  <div class="sectionhead"><h2>Listening (dengan suara)</h2></div>
-  <div class="card">
-    <p class="small muted" id="ttsNote">Tekan Putar untuk mendengar percakapan, lalu jawab soalnya. Jika audio tidak tersedia di perangkatmu, buka transkripnya.</p>
-    <div id="listenHost"></div>
+
+  <!-- reading -->
+  <div class="sub" id="sub-read">
+    <div data-materi="toefl">
+    <details class="m" data-id="ib2"><summary>Strategi Reading: tiga tipe tugas</summary><div class="body">
+      <p><b>1. Complete the Words.</b> Kamu melengkapi huruf yang hilang dari kata-kata dalam satu paragraf. Di latihan ini, mulai kalimat kedua, setiap kata kedua dipotong separuh akhirnya.</p>
+      <ul><li>Baca kalimat pertama yang utuh dulu untuk menangkap topik.</li>
+      <li>Tentukan jenis kata dari posisinya. Setelah <i>the/a</i> biasanya noun, setelah <i>to</i> biasanya verb bentuk dasar, setelah <i>is/are</i> bisa adjective atau -ing.</li>
+      <li>Cek grammar: jamak (-s), past tense (-ed), dan kesesuaian subjek-verb (<i>it support<b>s</b></i>).</li>
+      <li>Ejaan harus persis. Akhiran yang sering muncul: -tion, -ment, -ness, -ful, -ly, -ive, -ous.</li></ul>
+      <p><b>2. Read in Daily Life.</b> Teks pendek sehari-hari: email, pengumuman, pesan singkat, jadwal, poster.</p>
+      <ul><li>Baca pertanyaannya dulu, lalu cari jawabannya di teks.</li>
+      <li>Waspadai angka pengecoh: jadwal lama dan jadwal baru, jam datang dan jam mulai.</li>
+      <li>Soal "What can be inferred" atau "What does X suggest" menanyakan maksud yang tidak tertulis langsung.</li></ul>
+      <p><b>3. Read an Academic Passage.</b> Bacaan akademik pendek dengan beberapa soal.</p>
+      <ul><li>Baca kalimat pertama setiap paragraf untuk membuat peta isi.</li>
+      <li>Tipe soal: gagasan utama, detail, arti kata sesuai konteks, rujukan (<i>it</i>, <i>this</i>), inferensi, tujuan penulis (<i>Why does the author mention…</i>), dan NOT/EXCEPT.</li>
+      <li>Jawaban yang benar biasanya <b>parafrase</b>. Opsi yang menyalin kata persis dari teks sering justru jebakan.</li></ul>
+    </div></details>
+    </div>
+    <div class="card"><h3>Complete the Words</h3><p class="task-meta">Isi huruf yang hilang dalam satu paragraf akademik. Satu set berisi 10 celah.</p><div data-ib="ctest"></div></div>
+    <div class="card"><h3>Read in Daily Life</h3><p class="task-meta">Email, pengumuman, pesan, jadwal, poster. Dua sampai tiga soal per teks.</p><div data-ib="daily"></div></div>
+    <div class="card"><h3>Read an Academic Passage</h3><p class="task-meta">Bacaan akademik singkat dengan lima soal.</p><div data-ib="acad"></div></div>
+    <div class="card ai-only">
+      <h3>Buat bacaan baru dengan AI</h3>
+      <p class="small muted">Claude menulis teks dan soal baru dengan gaya iBT. Set baru masuk ke bank latihan dan mock test.</p>
+      <div class="genrow"><label for="genR" class="small muted">Tipe</label><select id="genR"><option value="daily">Read in Daily Life</option><option value="acad">Read an Academic Passage</option></select><button class="btn" id="genRBtn">Buat set</button></div>
+      <div class="status" id="genRSt"></div><div id="genRGo"></div>
+    </div>
+  </div>
+
+  <!-- listening -->
+  <div class="sub" id="sub-listen">
+    <p class="small muted" id="audioNote">Seperti tes asli, soal baru muncul setelah audio selesai.</p>
+    <div data-materi="toefl">
+    <details class="m" data-id="ib3"><summary>Strategi Listening: empat tipe tugas</summary><div class="body">
+      <p><b>1. Listen and Choose a Response.</b> Kamu mendengar satu kalimat, lalu memilih tanggapan yang paling wajar.</p>
+      <ul><li>Kenali fungsinya: pertanyaan <i>Wh-</i>, pertanyaan yes/no, permintaan (<i>Could you…, Would you mind…</i>), ajakan, keluhan, atau kabar.</li>
+      <li>Pertanyaan pilihan (<i>A or B?</i>) tidak dijawab <i>yes</i>. Pertanyaan <i>Why</i> butuh alasan.</li>
+      <li>Jebakan utama: opsi yang mengulang kata atau bunyi yang sama tetapi tidak nyambung.</li></ul>
+      <p><b>2. Conversation.</b> Polanya biasanya masalah, lalu saran, lalu keputusan. Catat ketiganya.</p>
+      <p><b>3. Announcement.</b> Tangkap tujuan pengumuman, perubahan (waktu, tempat, aturan), dan apa yang harus dilakukan pendengar.</p>
+      <p><b>4. Academic Talk.</b> Topik disebut di awal. Perhatikan penanda arah seperti <i>In fact, However, The key point is, For example, So</i>. Soal <i>Why does the professor mention X</i> menanyakan fungsi sebuah contoh.</p>
+      <div class="tip">Catat kata kunci, angka, dan simbol (→, ≠, +), bukan kalimat lengkap. Di tes asli audio hanya diputar sekali. Di mode latihan kamu boleh memutar ulang, tetapi biasakan menjawab setelah sekali dengar.</div>
+    </div></details>
+    </div>
+    <div class="card"><h3>Listen and Choose a Response</h3><p class="task-meta">Dengar satu kalimat, pilih tanggapan terbaik. Enam soal per putaran.</p><div data-ib="resp"></div></div>
+    <div class="card"><h3>Listen to a Conversation</h3><p class="task-meta">Percakapan di kampus, dua sampai tiga soal.</p><div data-ib="conv"></div></div>
+    <div class="card"><h3>Listen to an Announcement</h3><p class="task-meta">Pengumuman kampus atau kelas, dua soal.</p><div data-ib="ann"></div></div>
+    <div class="card"><h3>Listen to an Academic Talk</h3><p class="task-meta">Kuliah singkat, empat soal. Siapkan kertas untuk mencatat.</p><div data-ib="talk"></div></div>
+    <div class="card ai-only">
+      <h3>Buat set listening baru dengan AI</h3>
+      <p class="small muted">Claude menulis naskah dan soal baru, lalu naskahnya dibacakan dengan suara Claude. Set baru masuk ke bank latihan dan mock test.</p>
+      <div class="genrow"><label for="genL" class="small muted">Tipe</label><select id="genL"><option value="conv">Conversation</option><option value="ann">Announcement</option><option value="talk">Academic Talk</option><option value="resp">Choose a Response (8 soal)</option></select><button class="btn" id="genLBtn">Buat set</button></div>
+      <div class="status" id="genLSt"></div><div id="genLGo"></div>
+    </div>
+  </div>
+
+  <!-- writing -->
+  <div class="sub" id="sub-write">
+    <div data-materi="toefl">
+    <details class="m" data-id="ib4"><summary>Strategi Writing: tiga tipe tugas</summary><div class="body">
+      <p><b>1. Build a Sentence.</b> Kamu menyusun potongan kata menjadi jawaban yang tepat untuk kalimat orang lain.</p>
+      <ul><li>Cari subjek dan kata kerja utama dulu, lalu tempelkan keterangannya.</li>
+      <li>Pola yang sering keluar: pertanyaan tidak langsung (<i>She asked me where the lab <b>is</b></i>, bukan <i>where is the lab</i>), relative clause (<i>who studies…</i>), present perfect continuous (<i>have been learning</i>), dan superlatif (<i>the most … I have ever …</i>).</li>
+      <li>Samakan tense dengan kalimat yang kamu tanggapi.</li></ul>
+      <p><b>2. Write an Email</b> (7 menit). Susunan yang aman:</p>
+      <ol><li>Salam, lalu tujuan dalam satu kalimat (<i>I'm writing to…</i>).</li><li>Satu paragraf pendek untuk setiap poin di tugas.</li><li>Penutup yang sopan dan nama.</li></ol>
+      <p>Sesuaikan nada dengan penerima. Untuk dosen atau manajer pakai <i>Dear Mr./Ms. …, I would like to…, Could you please…</i>. Untuk teman boleh <i>Hi …, Thanks so much</i>. Sekitar 100–150 kata sudah cukup kalau semua poin terjawab.</p>
+      <p><b>3. Write for an Academic Discussion</b> (10 menit). Dosen bertanya, dan dua mahasiswa sudah menjawab.</p>
+      <ul><li>Kalimat pertama berisi posisimu yang jelas.</li><li>Tanggapi minimal satu mahasiswa (<i>I agree with Nadia that…, but…</i>).</li><li>Tambahkan alasan <b>baru</b> dan satu contoh konkret.</li><li>Usahakan minimal 100 kata.</li></ul>
+      <div class="tip">Frasa siap pakai: <i>In my view, …</i> · <i>I understand Kevin's point, but …</i> · <i>For example, …</i> · <i>This is why …</i> · <i>I would appreciate it if you could …</i></div>
+    </div></details>
+    </div>
+    <div class="card"><h3>Build a Sentence</h3><p class="task-meta">Susun potongan kata menjadi kalimat jawaban. Lima kalimat per putaran.</p><div data-ib="build"></div></div>
+    <div class="card"><h3>Write an Email</h3><p class="task-meta">Satu email untuk situasi tertentu, 7 menit. Dinilai AI (versi claude.ai) atau dengan cek mandiri.</p><div data-ib="email"></div></div>
+    <div class="card"><h3>Write for an Academic Discussion</h3><p class="task-meta">Tanggapi diskusi kelas online, 10 menit, minimal 100 kata.</p><div data-ib="disc"></div></div>
+  </div>
+
+  <!-- speaking -->
+  <div class="sub" id="sub-speak">
+    <p class="small muted" id="micNote">Izinkan akses mikrofon saat diminta.</p>
+    <div data-materi="toefl">
+    <details class="m" data-id="ib5"><summary>Strategi Speaking: dua tipe tugas</summary><div class="body">
+      <p><b>1. Listen and Repeat</b> (7 kalimat). Kamu mendengar satu kalimat lalu mengulanginya sepersis mungkin. Kalimatnya makin lama makin panjang.</p>
+      <ul><li>Dengarkan per potongan makna, misalnya <i>Group study rooms / must be booked / online</i>.</li>
+      <li>Tiru tekanan kata dan intonasinya, bukan hanya kata-katanya.</li>
+      <li>Jangan berhenti untuk memperbaiki satu kata. Teruskan sampai akhir kalimat.</li>
+      <li>Latihan <b>shadowing</b>: dengar, ucapkan bersamaan, lalu ucapkan sendiri.</li></ul>
+      <p><b>2. Take an Interview</b> (4 pertanyaan). Pewawancara bertanya, dan kamu langsung menjawab tanpa waktu persiapan panjang.</p>
+      <ul><li>Pakai pola <b>A-R-E</b>: <i>Answer</i> (jawab langsung), <i>Reason</i> (alasan), <i>Example</i> (contoh dari pengalamanmu).</li>
+      <li>Kalau butuh waktu berpikir, pakai pengisi yang wajar: <i>That's a good question. I'd say…</i></li>
+      <li>Di latihan ini setiap jawaban diberi waktu 45 detik.</li></ul>
+      <p class="small muted">Yang dinilai: kelancaran, pengucapan, ketepatan grammar dan kosakata, serta relevansi isi.</p>
+    </div></details>
+    </div>
+    <div class="card"><h3>Listen and Repeat</h3><p class="task-meta">Tujuh kalimat dalam satu situasi. Ucapanmu dicocokkan kata per kata.</p><div data-ib="repeat"></div></div>
+    <div class="card"><h3>Take an Interview</h3><p class="task-meta">Empat pertanyaan dalam satu topik, 45 detik per jawaban.</p><div data-ib="interview"></div></div>
+  </div>
+
+  <!-- mock -->
+  <div class="sub" id="sub-mock">
+    <div class="card">
+      <h3>Mock test ringkas</h3>
+      <p class="small muted">Versi pendek dari tes asli, sekitar 40 menit. Audio otomatis diputar sekali, dan pembahasan baru terbuka setelah selesai. Kerjakan di tempat yang tenang dengan kertas untuk mencatat.</p>
+      <div class="tw"><table>
+        <tr><th>Section</th><th>Isi</th><th>Waktu</th></tr>
+        <tr><td><b>Reading</b></td><td>1 Complete the Words, 1 Daily Life, 1 Academic Passage</td><td>11 menit</td></tr>
+        <tr><td><b>Listening</b></td><td>5 Choose a Response, 1 Conversation, 1 Announcement, 1 Academic Talk</td><td>10 menit</td></tr>
+        <tr><td><b>Writing</b></td><td>5 Build a Sentence, 1 Email</td><td>12 menit</td></tr>
+        <tr><td><b>Speaking</b></td><td>7 Listen and Repeat, 2 pertanyaan Interview</td><td>7 menit</td></tr>
+      </table></div>
+      <div id="mockHost" style="margin-top:14px"></div>
+    </div>
+  </div>
+
+  <!-- grammar itp -->
+  <div class="sub" id="sub-gram">
+    <p class="muted">Grammar adalah fondasi untuk Build a Sentence dan Complete the Words, sekaligus bekal kalau tes SKB memakai TOEFL ITP.</p>
+    <div data-materi="toefl">
+    <details class="m" data-id="tf1"><summary>Format TOEFL ITP (skala tes SKB)</summary><div class="body">
+      <div class="tw"><table><tr><th>Bagian</th><th>Soal</th><th>Waktu</th></tr>
+      <tr><td>Listening Comprehension</td><td>50</td><td>±35 menit</td></tr>
+      <tr><td>Structure &amp; Written Expression</td><td>40</td><td>25 menit</td></tr>
+      <tr><td>Reading Comprehension</td><td>50</td><td>55 menit</td></tr></table></div>
+      <div class="tip">Untuk level B1, <b>Structure</b> adalah bagian yang paling cepat naik nilainya, karena polanya berulang. Kuasai 10 pola di bawah ini terlebih dahulu.</div>
+    </div></details>
+    <details class="m" data-id="tf2"><summary>10 pola Structure yang paling sering muncul</summary><div class="body">
+      <ol><li><b>Subject + verb:</b> setiap klausa wajib punya subjek dan kata kerja utama.</li>
+      <li><b>Kesesuaian subjek dan verb:</b> "The teacher, <i>along with</i> her students, <b>is</b>…". Frasa "along with/as well as" tidak mengubah subjek.</li>
+      <li><b>Inversi</b> setelah kata negatif di awal kalimat: "Rarely <b>have I</b> seen…", "Not only <b>does it</b>…".</li>
+      <li><b>Gerund vs infinitive:</b> enjoy/avoid/finish + -ing; want/decide/plan + to V.</li>
+      <li><b>Reduced clause:</b> "<b>Considered</b> the first…, Logo was…" (bentuk pasif yang dipendekkan).</li>
+      <li><b>Paralel:</b> "reading, writing, and <b>coding</b>", bukan "to code".</li>
+      <li><b>Perfect tense:</b> since + titik waktu, for + durasi.</li>
+      <li><b>Subjunctive:</b> "It is essential that he <b>follow</b>…" (kata kerja bentuk dasar).</li>
+      <li><b>Bentuk kata:</b> adjective vs adverb (careful/carefully), noun vs verb.</li>
+      <li><b>Jamak:</b> "one of the + plural noun".</li></ol>
+    </div></details>
+    </div>
+    <div class="sectionhead"><h2>Structure &amp; Written Expression</h2><span class="pill" id="cnt-struct"></span></div>
+    <div class="card" data-quiz="struct"></div>
   </div>
 </section>
 
@@ -579,6 +778,412 @@ body.has-ai span.ai-only,body.has-ai button.ai-only{display:inline-flex}
 </section>
 </div>
 
+<script>
+/* TOEFL iBT (format 2026) practice bank for Ruang Belajar CPNS.
+   All passages, scripts and questions are original. In every question the
+   correct option is listed first (a:0); the page shuffles options. */
+window.TOEFL_DATA = {
+
+/* ---------- READING: Complete the Words (paragraphs are gapped automatically) ---------- */
+ctest: [
+ {title: "Coral reefs", text: `Coral reefs cover less than one percent of the ocean floor, yet they support about a quarter of all marine species. Each reef is built by tiny animals called polyps, which take calcium from seawater and turn it into hard skeletons. Over thousands of years, these skeletons pile up and form large structures that protect coastlines from waves. Many reefs are now in danger because warmer water causes the polyps to lose the algae that give them food and color.`},
+ {title: "Pollinators", text: `Many crops depend on insects to carry pollen from one flower to another. Bees are the most important of these pollinators because they visit thousands of flowers every day while collecting food. When a bee lands on a flower, pollen sticks to the small hairs on its body and is moved to the next plant. Farmers in some regions now rent beehives during the growing season to make sure their fields produce enough fruit.`},
+ {title: "The printing press", text: `Before the printing press was invented, books had to be copied by hand. This process was slow and expensive, so only rich families and religious institutions owned large collections. In the fifteenth century, a new machine made it possible to produce hundreds of identical pages in a single day. As books became cheaper, more people learned to read, and new ideas spread quickly across Europe.`},
+ {title: "Sleep and memory", text: `Scientists have long known that sleep is important for health, but its role in learning is still being studied. Recent experiments show that the brain replays new information during deep sleep. Students who slept after a lesson remembered more details than students who stayed awake for the same period. These results suggest that a good night of sleep may be one of the simplest ways to improve exam performance.`},
+ {title: "Volcanic soil", text: `Volcanic eruptions are often seen only as natural disasters. However, the ash they leave behind slowly breaks down into some of the richest soil on Earth. This soil contains minerals that plants need in order to grow strong roots and healthy leaves. For this reason, farming communities have lived near active volcanoes for centuries, accepting the danger in return for good harvests.`},
+ {title: "Recommendation systems", text: `Many online services use algorithms to suggest what people might want to watch or buy. These programs look at the past choices of each user and compare them with the choices of millions of other people. If two people liked the same films in the past, the system assumes that they will enjoy similar films in the future. Critics argue that this method can trap users in a narrow bubble of familiar content.`}
+],
+
+/* ---------- READING: Read in Daily Life ---------- */
+daily: [
+ {title: "NOTICE: Riverside Campus Library", text: `From Monday, March 3, the second floor will be closed for new carpet and lighting. Group study rooms on that floor can be booked on the third floor instead. The printers will move to the ground floor, next to the café. We expect the work to be finished by Friday, March 14. We apologize for any inconvenience.`,
+  qs: [
+   {q: "What is the main purpose of the notice?", o: ["To inform students about temporary changes in the library", "To announce that the library will close permanently", "To ask students to help choose new carpet", "To advertise the new café on the ground floor"], a: 0, e: "Isi pengumuman: lantai 2 ditutup sementara, ruang belajar dan printer dipindah. Itu perubahan sementara."},
+   {q: "Where can students print documents while the work is being done?", o: ["On the ground floor near the café", "On the second floor", "In the group study rooms", "On the third floor"], a: 0, e: "\"The printers will move to the ground floor, next to the café.\""},
+   {q: "What can be inferred about the second floor?", o: ["It will probably reopen in about two weeks", "It will be used as a café", "It will no longer have study rooms", "It was damaged by a flood"], a: 0, e: "Pekerjaan mulai 3 Maret dan diperkirakan selesai 14 Maret, sekitar dua minggu."}
+ ]},
+ {title: "Email: Saturday workshop", text: `From: Ms. Lestari Wijaya
+To: Grade 8 Coding Club
+Subject: Saturday workshop
+
+Hi everyone,
+Thanks for signing up for Saturday's robotics workshop. Please arrive by 8:45 so that we can start on time at 9:00. You don't need to bring a laptop, but please charge your phone, because we will use it to scan the QR code on each robot kit. Lunch will be provided. If you have a food allergy, please reply to this email by Thursday.
+See you there!`,
+  qs: [
+   {q: "What should students bring to the workshop?", o: ["A charged phone", "A laptop", "Their own lunch", "A robot kit"], a: 0, e: "\"Please charge your phone, because we will use it to scan the QR code.\" Laptop tidak perlu dan makan siang disediakan."},
+   {q: "Why might some students reply to the email?", o: ["To report a food allergy", "To ask for a laptop", "To change the start time", "To cancel their registration"], a: 0, e: "\"If you have a food allergy, please reply to this email by Thursday.\""},
+   {q: "What time does the workshop begin?", o: ["9:00", "8:45", "8:00", "After lunch"], a: 0, e: "Datang paling lambat 8:45 supaya bisa mulai tepat pukul 9:00. Jebakannya angka 8:45."}
+ ]},
+ {title: "Text messages", text: `Dani (4:12 PM): Are you still at the lab? I think I left my USB drive next to the 3D printer.
+Maya (4:15 PM): Yes, I'm here. I see a blue one with a sticker on it. Is that yours?
+Dani (4:16 PM): That's it! Could you leave it with the lab assistant? I can pick it up before 6.
+Maya (4:18 PM): Sure. She closes her office at 5:30, though.`,
+  qs: [
+   {q: "Why does Dani write to Maya?", o: ["He wants to get back something he left behind", "He needs help using the 3D printer", "He wants to borrow her USB drive", "He is looking for the lab assistant's phone number"], a: 0, e: "Dani meninggalkan USB drive-nya di lab dan ingin mengambilnya kembali."},
+   {q: "What does Maya suggest when she writes, \"She closes her office at 5:30, though\"?", o: ["Dani should come earlier than he planned", "The lab assistant will not accept the USB drive", "Maya will keep the drive until tomorrow", "The lab closes at 6:00"], a: 0, e: "Dani bilang \"before 6\", padahal kantor tutup 5:30. Maksud tersiratnya: datanglah lebih awal."}
+ ]},
+ {title: "Poster: Volunteers wanted", text: `VOLUNTEERS WANTED: Community Reading Day
+Help children aged 6 to 10 discover the joy of books! We need volunteers to read stories aloud, run craft tables, and welcome families at the entrance.
+When: Sunday, 9 a.m. to 1 p.m.
+Where: Town Hall, main room
+No experience needed. Every volunteer receives a free T-shirt and a certificate.
+Sign up at the student center by Wednesday.`,
+  qs: [
+   {q: "Who is the event mainly for?", o: ["Young children and their families", "University students", "Professional teachers", "Local business owners"], a: 0, e: "\"Help children aged 6 to 10\" dan \"welcome families\"."},
+   {q: "Which of the following is NOT mentioned as a volunteer task?", o: ["Selling books", "Reading stories aloud", "Running craft tables", "Welcoming families"], a: 0, e: "Tiga tugas lain disebut di poster. Menjual buku tidak pernah disebut."},
+   {q: "What do volunteers receive?", o: ["A T-shirt and a certificate", "A free book and lunch", "Payment for four hours of work", "Training before the event"], a: 0, e: "\"Every volunteer receives a free T-shirt and a certificate.\""}
+ ]},
+ {title: "Campus shuttle: Holiday schedule (Dec 24 to Jan 1)", text: `• Buses run every 40 minutes instead of every 20 minutes.
+• The last bus leaves the main gate at 7:00 p.m.
+• There is no service on December 25 and January 1.
+• The North Dormitory stop is closed. Please use the Sports Center stop.`,
+  qs: [
+   {q: "How often do the buses run during the holiday period?", o: ["Every 40 minutes", "Every 20 minutes", "Every hour", "Only in the morning"], a: 0, e: "\"Every 40 minutes instead of every 20 minutes.\" Angka 20 adalah jadwal biasa."},
+   {q: "A student wants to take the shuttle on January 1. What is true?", o: ["No bus will be available that day", "The last bus leaves at 7:00 p.m.", "She must use the North Dormitory stop", "Buses will run every 20 minutes"], a: 0, e: "\"There is no service on December 25 and January 1.\""}
+ ]},
+ {title: "Course update: Introduction to Data Science", text: `Hello class,
+The deadline for Project 2 has been moved from Friday to next Tuesday at noon, because the online submission system was down for most of Wednesday. Please note that the quiz scheduled for Monday will still take place as planned. Office hours this week will be held online instead of in Room 204.`,
+  qs: [
+   {q: "Why was the project deadline changed?", o: ["A technical problem affected the online system", "The instructor will be away on Friday", "Students asked for more time", "The quiz was moved to Friday"], a: 0, e: "\"Because the online submission system was down.\""},
+   {q: "What will happen on Monday?", o: ["Students will take a quiz", "Project 2 is due", "Office hours will be held in Room 204", "The online system will be repaired"], a: 0, e: "\"The quiz scheduled for Monday will still take place as planned.\""},
+   {q: "Where will office hours take place this week?", o: ["Online", "In Room 204", "In the library", "After the quiz"], a: 0, e: "\"Held online instead of in Room 204.\""}
+ ]}
+],
+
+/* ---------- READING: Read an Academic Passage ---------- */
+acad: [
+ {title: "AI in the Classroom", text: `Only a decade ago, artificial intelligence was a topic discussed mainly in university laboratories. Today, it appears in the apps that students use every day, from translation tools to video recommendations. As a result, many education systems have begun to treat AI literacy as a basic skill, much like reading or arithmetic. The aim is not to turn every child into an engineer. Rather, it is to help young people understand how these systems make decisions, where they can fail, and why their outputs should not be accepted without question.
+
+Teachers play a central role in this shift. A well-designed lesson might ask students to train a simple image classifier and then test it with pictures it has never seen. When the model makes surprising errors, students discover for themselves that an AI system is only as reliable as the data it learns from. This kind of hands-on discovery tends to be more memorable than a lecture. However, it requires teachers who are confident with the technology and who can guide discussions about fairness and privacy.`,
+  qs: [
+   {q: "What is the passage mainly about?", o: ["Why and how AI literacy is being taught in schools", "How to become an AI engineer", "The history of university AI laboratories", "The dangers of translation apps"], a: 0, e: "Paragraf 1: AI literacy jadi keterampilan dasar. Paragraf 2: peran guru dalam mengajarkannya."},
+   {q: "The word \"shift\" in paragraph 2 is closest in meaning to", o: ["change", "problem", "schedule", "tool"], a: 0, e: "\"This shift\" merujuk pada perubahan menuju pengajaran AI literacy."},
+   {q: "According to paragraph 1, what is the aim of AI literacy?", o: ["To help students understand how AI makes decisions and where it can fail", "To turn every child into an engineer", "To replace lectures completely", "To teach students to build video apps"], a: 0, e: "\"Rather, it is to help young people understand how these systems make decisions, where they can fail…\""},
+   {q: "What can be inferred about the image classifier activity?", o: ["Students learn from the model's mistakes", "The model always works perfectly", "It is too difficult for most students", "It does not require any data"], a: 0, e: "Kesalahan model yang mengejutkan membuat murid menemukan sendiri bahwa AI bergantung pada datanya."},
+   {q: "The word \"it\" in \"However, it requires teachers\" refers to", o: ["hands-on discovery", "a lecture", "the data", "the model"], a: 0, e: "Kata \"it\" merujuk pada \"This kind of hands-on discovery\" di kalimat sebelumnya."}
+ ]},
+ {title: "The Urban Heat Island", text: `Cities are often several degrees warmer than the countryside around them, a pattern known as the urban heat island effect. The main cause is the materials used to build cities. Asphalt, concrete, and dark roofs absorb sunlight during the day and release the stored heat slowly at night, so city temperatures stay high even after sunset. In rural areas, by contrast, plants and moist soil cool the air through evaporation.
+
+Human activity adds to the problem. Cars, air conditioners, and factories all give off heat, and tall buildings can block the wind that would otherwise carry warm air away. The effect is not merely uncomfortable. During heat waves, it can increase the number of people who become seriously ill, especially the elderly.
+
+City planners have begun to respond. Some cities now require light-colored roofs that reflect sunlight, while others are planting trees along streets and creating small parks. A single large tree can noticeably lower the temperature in the shade beneath it, and green spaces also improve air quality. Although these measures cannot remove the effect entirely, they show that the design of a city can make a real difference to the health of the people who live there.`,
+  qs: [
+   {q: "The word \"release\" in paragraph 1 is closest in meaning to", o: ["give off", "hide", "reduce", "collect"], a: 0, e: "Material kota menyerap panas lalu melepaskannya (give off) di malam hari."},
+   {q: "According to paragraph 1, why do rural areas stay cooler than cities?", o: ["Plants and moist soil cool the air through evaporation", "They receive less sunlight", "They have more wind at night", "Their roofs are light-colored"], a: 0, e: "\"In rural areas, by contrast, plants and moist soil cool the air through evaporation.\""},
+   {q: "According to paragraph 2, all of the following add to the heat in cities EXCEPT", o: ["parks and green spaces", "cars", "air conditioners", "tall buildings that block the wind"], a: 0, e: "Taman justru disebut di paragraf 3 sebagai solusi, bukan penyebab."},
+   {q: "Why does the author mention \"the elderly\" in paragraph 2?", o: ["To show that the effect can be a serious danger to health", "To explain why older people prefer the countryside", "To describe who uses air conditioners most", "To argue that cities should build more hospitals"], a: 0, e: "Kalimat sebelumnya: \"The effect is not merely uncomfortable.\" Contoh lansia menunjukkan bahayanya bagi kesehatan."},
+   {q: "What can be inferred about light-colored roofs?", o: ["They absorb less heat than dark roofs", "They are cheaper than dark roofs", "They block the wind", "They remove the heat island effect completely"], a: 0, e: "Atap terang memantulkan cahaya, kebalikan dari atap gelap yang menyerap panas (paragraf 1)."}
+ ]},
+ {title: "The Spacing Effect", text: `In the 1880s, the German psychologist Hermann Ebbinghaus tested his own memory by learning lists of meaningless syllables. He found that he forgot much of the new information within a day unless he reviewed it. More importantly, he found that reviewing the lists several times over a few days was far more effective than studying them many times in a single session. This finding is now called the spacing effect.
+
+Later researchers confirmed the effect in classrooms around the world. In one typical study, two groups of students learned the same vocabulary. The first group studied for one hour on a single evening; the second studied for twenty minutes on three different days. A week later, the second group remembered significantly more words, even though both groups had spent the same total time studying.
+
+Why does spacing work? One explanation is that each review forces the brain to retrieve information that has started to fade, and this effort strengthens the memory. Cramming, on the other hand, feels productive because the material seems familiar, but that familiarity disappears quickly. Despite the strong evidence, many students still prefer last-minute studying, perhaps because its benefits are visible immediately while the benefits of spacing appear only later.`,
+  qs: [
+   {q: "The word \"meaningless\" in paragraph 1 is closest in meaning to", o: ["without any sense", "very difficult", "from a foreign language", "extremely short"], a: 0, e: "Meaningless = tidak bermakna, tanpa arti."},
+   {q: "According to paragraph 1, what did Ebbinghaus discover?", o: ["Reviewing over several days works better than one long session", "Meaningless syllables are easier to remember than words", "Memory does not change after the first day", "Studying in a single session is the most effective method"], a: 0, e: "\"Reviewing the lists several times over a few days was far more effective than studying them many times in a single session.\""},
+   {q: "Why does the author describe the vocabulary study in paragraph 2?", o: ["To give an example that supports the spacing effect", "To show that Ebbinghaus was wrong", "To compare two different teaching methods for languages", "To explain why students dislike vocabulary tests"], a: 0, e: "Studi itu contoh nyata (dua kelompok, waktu total sama) yang mendukung spacing effect."},
+   {q: "The phrase \"this effort\" in paragraph 3 refers to", o: ["retrieving information that has started to fade", "studying for one hour", "cramming before an exam", "learning new vocabulary"], a: 0, e: "\"Each review forces the brain to retrieve information that has started to fade, and this effort…\""},
+   {q: "What can be inferred about cramming from paragraph 3?", o: ["It can give students a false sense of having learned the material", "It is more effective for vocabulary than for other subjects", "It was recommended by Ebbinghaus", "It works well if students sleep afterward"], a: 0, e: "Cramming terasa produktif karena materi tampak akrab, tetapi rasa akrab itu cepat hilang. Rasa \"sudah paham\" itu semu."}
+ ]}
+],
+
+/* ---------- LISTENING: Listen and Choose a Response ---------- */
+resp: [
+ {w: "woman", say: "Do you know if the computer lab is open this weekend?", o: ["I think it's only open on Saturday morning.", "Yes, I'll open the computer for you.", "The weekend was really relaxing.", "No, I don't have a laptop."], a: 0, e: "Pertanyaan tentang jadwal buka lab dijawab dengan informasi jadwal. Opsi lain hanya mengulang kata (open, computer, weekend)."},
+ {w: "man", say: "Would you mind closing the window? It's getting cold in here.", o: ["Not at all. I'll do it right now.", "Yes, it's a nice window.", "I don't mind cold weather.", "It closed at five o'clock."], a: 0, e: "\"Would you mind…?\" adalah permintaan. Jawaban sopan untuk setuju: \"Not at all.\""},
+ {w: "woman", say: "Why didn't you come to the study group last night?", o: ["I had to finish my lab report.", "We study in the library.", "It starts at seven.", "Because I came early."], a: 0, e: "\"Why\" meminta alasan. Hanya opsi pertama yang berisi alasan tidak datang."},
+ {w: "man", say: "How was the guest lecture on machine learning?", o: ["More interesting than I expected.", "It's in Room 12.", "I learned it by machine.", "About ninety minutes ago."], a: 0, e: "\"How was…?\" meminta pendapat. Jawaban yang tepat berupa penilaian."},
+ {w: "woman", say: "I can't find my student ID anywhere.", o: ["Did you check your jacket pocket?", "Your student is in class.", "Yes, I found mine yesterday.", "IDs are made of plastic."], a: 0, e: "Pernyataan masalah biasanya dijawab dengan saran atau bantuan."},
+ {w: "man", say: "Should we take the bus or walk to the museum?", o: ["Let's walk. It's only ten minutes away.", "Yes, we should.", "The museum has a bus.", "I walked there by bus last year."], a: 0, e: "Pertanyaan pilihan (A or B) tidak dijawab \"yes\". Pilih salah satu dan beri alasan."},
+ {w: "woman", say: "Professor Tan wants the essays by Thursday instead of Friday.", o: ["Really? Then I'd better start tonight.", "Thursday comes before Friday.", "She teaches on Fridays.", "I wrote an essay about Thursday."], a: 0, e: "Informasi tenggat yang dimajukan ditanggapi dengan reaksi yang wajar dan rencana tindakan."},
+ {w: "man", say: "Have you ever used this kind of microscope before?", o: ["Only once, in my first-year biology class.", "It's a very small kind.", "No, I'm using it now.", "Yes, before the microscope."], a: 0, e: "\"Have you ever…?\" tentang pengalaman. Jawaban yang tepat menyebut pengalaman itu."},
+ {w: "woman", say: "I'm thinking of dropping the statistics course.", o: ["Why? Is the workload too heavy?", "The course drops every year.", "Statistics are just numbers.", "Thanks, I'm thinking about it, too."], a: 0, e: "Menanggapi rencana seseorang dengan menanyakan alasannya adalah respons yang wajar."},
+ {w: "man", say: "Could you help me carry these boxes to the storage room?", o: ["Sure, just give me a second to save my file.", "The storage room is full of boxes.", "I carried them yesterday.", "They're heavy boxes, aren't they?"], a: 0, e: "Permintaan bantuan dijawab dengan kesediaan. Respons yang benar tidak harus langsung \"yes\"."},
+ {w: "woman", say: "The printer on this floor is out of paper again.", o: ["I'll let the office know.", "Paper is made from trees.", "I printed it on this floor.", "Again? I've never been there."], a: 0, e: "Keluhan ditanggapi dengan tindakan atau solusi."},
+ {w: "man", say: "Didn't you say you were going home for the holiday?", o: ["I was, but my flight got canceled.", "Yes, the holiday was in December.", "I didn't say anything to the holiday.", "Home is where the heart is."], a: 0, e: "Pertanyaan negatif menunjukkan rasa heran. Jawaban menjelaskan mengapa rencananya berubah."},
+ {w: "woman", say: "What did you think of the article the professor assigned?", o: ["Honestly, it was a bit hard to follow.", "She assigned it on Monday.", "I think it's in the library database.", "Yes, I thought so."], a: 0, e: "\"What did you think of…?\" meminta pendapat, bukan waktu atau lokasi."},
+ {w: "man", say: "Let's meet in front of the cafeteria at noon.", o: ["Sounds good. See you then.", "The cafeteria serves noodles.", "I met him at noon.", "There's a tree in front of the cafeteria."], a: 0, e: "Ajakan bertemu dijawab dengan persetujuan."},
+ {w: "woman", say: "Is it okay if I record today's lecture?", o: ["You'll need to ask the professor first.", "It's a really good record.", "Today's lecture is about recording.", "Yes, I recorded it yesterday."], a: 0, e: "Meminta izin dijawab dengan arahan siapa yang memberi izin."},
+ {w: "man", say: "I wish I had signed up for the coding workshop earlier.", o: ["Is it full already?", "The workshop starts early.", "I signed my name, too.", "Coding is a useful skill."], a: 0, e: "\"I wish I had…\" adalah penyesalan. Tersirat ada masalah (misalnya kursus sudah penuh). Respons yang wajar menanyakan hal itu."}
+],
+
+/* ---------- LISTENING: Listen to a Conversation ---------- */
+conv: [
+ {title: "Booking a study room", lines: [
+   {w: "woman", t: "Hi, I'd like to reserve a group study room for Thursday afternoon."},
+   {w: "man", t: "Sure. How many people will be in your group?"},
+   {w: "woman", t: "Six, including me. We're preparing a presentation for our environmental science class."},
+   {w: "man", t: "Our large rooms hold eight, so that's fine. But they're popular on Thursdays. The only one left is from three to five."},
+   {w: "woman", t: "That works. Is there a screen we can practice with?"},
+   {w: "man", t: "Yes, every large room has a screen. You'll just need to bring your own laptop cable, because ours keep disappearing."},
+   {w: "woman", t: "Ha, okay. I'll remind everyone."}],
+  qs: [
+   {q: "Why does the woman go to the library desk?", o: ["To book a room for her group", "To borrow a laptop cable", "To ask about a presentation topic", "To report a missing screen"], a: 0, e: "Kalimat pembuka: \"I'd like to reserve a group study room.\""},
+   {q: "What does the man imply about the laptop cables?", o: ["Students often take them and do not return them", "They are too short for the large rooms", "They can be borrowed only on Thursdays", "They are kept at the front desk"], a: 0, e: "\"Ours keep disappearing\": kabel milik perpustakaan sering hilang dibawa orang."}
+ ]},
+ {title: "Office hours: a research topic", lines: [
+   {w: "man", t: "Professor Hartono, do you have a minute? It's about my research paper."},
+   {w: "woman", t: "Of course. Have you chosen a topic yet?"},
+   {w: "man", t: "I want to write about renewable energy, but I'm finding far too many sources."},
+   {w: "woman", t: "That usually means the topic is too broad. Which part of renewable energy interests you most?"},
+   {w: "man", t: "Probably solar power in small villages."},
+   {w: "woman", t: "Good. Focus on one region, maybe villages in eastern Indonesia, and on one question, like how solar panels changed the amount of time children can study at night."},
+   {w: "man", t: "That's much more specific. I think I can find enough data for that."}],
+  qs: [
+   {q: "What is the man's problem?", o: ["His topic is too general", "He cannot find any sources", "He missed the paper deadline", "He does not understand solar power"], a: 0, e: "Terlalu banyak sumber artinya topiknya terlalu luas (\"too broad\")."},
+   {q: "What does the professor suggest?", o: ["Narrowing the topic to one region and one question", "Changing the topic to wind energy", "Visiting villages in eastern Indonesia", "Working with another student"], a: 0, e: "\"Focus on one region… and on one question.\""},
+   {q: "What will the man probably do next?", o: ["Look for data about solar power and studying in one region", "Write about renewable energy in general", "Ask another professor for advice", "Drop the research paper"], a: 0, e: "Ia setuju topik baru lebih spesifik dan yakin bisa menemukan datanya."}
+ ]},
+ {title: "A new part-time job", lines: [
+   {w: "woman", t: "You look tired. Late night?"},
+   {w: "man", t: "Yeah. I started working at the campus bookstore, and my shifts end at ten."},
+   {w: "woman", t: "Ten? But you have that eight o'clock class."},
+   {w: "man", t: "I know. I'm going to ask my manager if I can switch to weekend shifts."},
+   {w: "woman", t: "Good idea. The bookstore is usually busy on Saturdays, so they might actually need more people then."}],
+  qs: [
+   {q: "What is the man's problem?", o: ["His work schedule leaves him little rest before class", "He cannot find a part-time job", "He missed his eight o'clock class", "The bookstore closed early"], a: 0, e: "Shift sampai jam 10 malam, lalu kelas jam 8 pagi, jadi waktunya istirahatnya sedikit."},
+   {q: "Why does the woman mention Saturdays?", o: ["To suggest that the manager may agree to the man's request", "To invite the man to go shopping", "To explain why the bookstore is closed on weekends", "To complain about the crowds"], a: 0, e: "Toko ramai di hari Sabtu, jadi manajer mungkin justru butuh orang. Permintaannya kemungkinan diterima."}
+ ]},
+ {title: "A broken heater", lines: [
+   {w: "man", t: "Hi. I'm in Room 214 in Cedar Hall. The heater in my room hasn't worked since Monday."},
+   {w: "woman", t: "I'm sorry about that. Did you submit a repair request online?"},
+   {w: "man", t: "I did, on Monday night, but nobody has come yet."},
+   {w: "woman", t: "Let me check. Yes, I see it here. It looks like it was sent to the wrong building. I'll send it to the maintenance team now and mark it urgent."},
+   {w: "man", t: "Thank you. Will someone come today?"},
+   {w: "woman", t: "They should come by tomorrow morning at the latest. In the meantime, you can borrow a portable heater from the front desk."}],
+  qs: [
+   {q: "Why has the heater not been repaired?", o: ["The request was sent to the wrong building", "The man did not submit a request", "The maintenance team is on vacation", "The heater needs a new part"], a: 0, e: "\"It looks like it was sent to the wrong building.\""},
+   {q: "What does the woman offer the man?", o: ["A portable heater to use for now", "A different room", "A refund for the week", "A visit from maintenance this evening"], a: 0, e: "\"You can borrow a portable heater from the front desk.\""}
+ ]}
+],
+
+/* ---------- LISTENING: Listen to an Announcement ---------- */
+ann: [
+ {title: "Science building closure", lines: [
+   {w: "narr", t: "Good morning, students. This is a reminder that the science building will be closed this Friday for a fire safety inspection. All Friday lab sessions will move to Saturday at the same times. If you cannot attend on Saturday, please email your lab instructor by Wednesday so that we can arrange an alternative session. The library and the cafeteria will remain open as usual."}],
+  qs: [
+   {q: "What is the main purpose of the announcement?", o: ["To explain a change to the lab schedule", "To announce a fire in the science building", "To advertise the new cafeteria hours", "To introduce a new lab instructor"], a: 0, e: "Isi utamanya: sesi lab hari Jumat dipindah ke Sabtu karena inspeksi."},
+   {q: "What should students do if they cannot attend on Saturday?", o: ["Email their lab instructor by Wednesday", "Go to the lab on Friday", "Visit the library", "Wait for the next announcement"], a: 0, e: "\"Please email your lab instructor by Wednesday.\""}
+ ]},
+ {title: "Field trip briefing", lines: [
+   {w: "prof", t: "Before we begin, a quick announcement about next week's field trip to the mangrove forest. The bus will leave from the main gate at seven sharp, and it will not wait for anyone who is late. Please wear shoes that can get wet and muddy, and bring at least one liter of water. We'll be collecting water samples in small groups, so I've posted the group list on the course page. Check it tonight and introduce yourself to your teammates."}],
+  qs: [
+   {q: "What is the announcement mainly about?", o: ["How students should prepare for a field trip", "Why the bus will be late", "How to collect water samples correctly", "The history of the mangrove forest"], a: 0, e: "Waktu berangkat, sepatu, air minum, dan kelompok. Semuanya persiapan field trip."},
+   {q: "What does the professor ask students to do tonight?", o: ["Find out which group they are in", "Buy new shoes", "Send an email about the bus", "Collect a water sample"], a: 0, e: "\"I've posted the group list on the course page. Check it tonight.\""}
+ ]},
+ {title: "Graduation rehearsal", lines: [
+   {w: "narr", t: "Attention, please. Due to heavy rain, the outdoor graduation rehearsal planned for this afternoon has been moved to the main auditorium. The rehearsal will start thirty minutes later than scheduled, at two thirty. Graduates should bring their gowns but do not need to wear them. Family members are not required to attend the rehearsal."}],
+  qs: [
+   {q: "Why has the rehearsal been moved?", o: ["Because of the weather", "Because the auditorium is too small", "Because families want to attend", "Because the gowns have not arrived"], a: 0, e: "\"Due to heavy rain.\""},
+   {q: "What are graduates told about their gowns?", o: ["They should bring them but do not have to wear them", "They must wear them during the rehearsal", "They can collect them in the auditorium", "They should leave them at home"], a: 0, e: "\"Should bring their gowns but do not need to wear them.\""}
+ ]}
+],
+
+/* ---------- LISTENING: Listen to an Academic Talk ---------- */
+talk: [
+ {title: "Biology: Why leaves change color", lines: [
+   {w: "prof", t: "Today I want to explain something you've probably seen in pictures of cooler countries every autumn: leaves turning yellow, orange, and red. Many people assume the leaves are producing new colors. In fact, the yellow and orange pigments are there all summer."},
+   {w: "prof", t: "We just can't see them, because the leaves are full of chlorophyll, the green pigment that plants use to make food from sunlight. As the days get shorter, trees stop producing chlorophyll. The green fades, and the yellow and orange that were hidden underneath finally appear."},
+   {w: "prof", t: "Red is different, though. Red pigments are actually produced in autumn, and scientists think they may protect the leaf from too much sunlight while the tree pulls nutrients back into its branches. So the next time you see a red leaf, remember: it's not just decoration. The tree is saving resources for the winter."}],
+  qs: [
+   {q: "What is the talk mainly about?", o: ["Why leaves change color in autumn", "How trees survive cold winters", "How chlorophyll is produced", "Why some trees have red leaves all year"], a: 0, e: "Kalimat pembuka menyebut topiknya: daun berubah kuning, oranye, dan merah."},
+   {q: "According to the professor, what is true about yellow and orange pigments?", o: ["They are present in the leaf during the summer", "They are produced only in autumn", "They help the tree make food", "They protect the leaf from sunlight"], a: 0, e: "\"The yellow and orange pigments are there all summer\", hanya tertutup klorofil."},
+   {q: "How are red pigments different from yellow and orange pigments?", o: ["They are newly produced in autumn", "They are hidden by chlorophyll in summer", "They appear only in very cold countries", "They are a kind of chlorophyll"], a: 0, e: "\"Red pigments are actually produced in autumn.\""},
+   {q: "Why does the professor say, \"it's not just decoration\"?", o: ["To stress that the red color has a useful function", "To suggest that red leaves are the most beautiful", "To criticize people who collect leaves", "To introduce a new topic"], a: 0, e: "Warna merah melindungi daun saat pohon menarik nutrisi. Jadi warnanya punya fungsi."}
+ ]},
+ {title: "History of computing: Ada Lovelace", lines: [
+   {w: "prof", t: "When we talk about the history of computing, we usually start with machines. But today I'd like to start with a person: Ada Lovelace. In the 1830s, the mathematician Charles Babbage designed a machine called the Analytical Engine. It was never fully built, but Lovelace studied the plans carefully."},
+   {w: "prof", t: "In 1843 she published a set of notes on the machine. In them, she wrote a step-by-step method for the engine to calculate a series of numbers. Many historians consider this the first published computer program."},
+   {w: "prof", t: "What's even more interesting is her view of the machine's future. Babbage saw it mainly as a powerful calculator. Lovelace suggested that it might one day work with music or other kinds of information, as long as they could be expressed as symbols. In other words, she imagined general-purpose computing about a hundred years before it existed. That's why her name is still used today, for example in a programming language called Ada."}],
+  qs: [
+   {q: "What is the talk mainly about?", o: ["Ada Lovelace's contribution to early computing", "How Babbage built the Analytical Engine", "The history of the Ada programming language", "Why early computers were used for music"], a: 0, e: "Dosen sengaja memulai dari seorang tokoh: Ada Lovelace dan sumbangannya."},
+   {q: "According to the professor, what did Lovelace include in her notes?", o: ["A step-by-step method for calculating numbers", "Drawings of a completed machine", "A piece of music written by a machine", "Instructions for building the engine"], a: 0, e: "\"She wrote a step-by-step method for the engine to calculate a series of numbers.\""},
+   {q: "How did Lovelace's view of the machine differ from Babbage's?", o: ["She thought it could handle more than numbers", "She thought it would never be built", "She thought it was too expensive", "She thought it should be used only for mathematics"], a: 0, e: "Babbage: kalkulator. Lovelace: bisa mengolah musik atau informasi lain yang dinyatakan sebagai simbol."},
+   {q: "Why does the professor mention the programming language Ada?", o: ["To show that Lovelace is still recognized today", "To recommend a language for beginners", "To explain how the Analytical Engine worked", "To compare Lovelace with modern programmers"], a: 0, e: "\"That's why her name is still used today.\""}
+ ]},
+ {title: "Environmental science: Mangrove forests", lines: [
+   {w: "prof", t: "Let's talk about mangroves, the trees that grow along tropical coastlines, including many parts of Indonesia. Mangroves are unusual because they can survive in salt water, which would kill most plants. Some species filter salt out at their roots; others store it in older leaves and then drop those leaves."},
+   {w: "prof", t: "Their roots are also special. Many grow above the mud, which helps the trees get air, because the mud itself contains very little oxygen. These tangled roots do something important for people, too. They slow down waves and hold the soil in place, so coastlines with healthy mangroves suffer less damage during storms."},
+   {w: "student", t: "Is that why some villages are replanting them?"},
+   {w: "prof", t: "Exactly. Large areas of mangrove forest were cleared for shrimp farms. Some communities are now replanting them, partly for storm protection, and partly because the roots serve as nurseries: young fish hide there until they are big enough for the open sea. Several studies suggest that fish catches nearby begin to improve within a few years."}],
+  qs: [
+   {q: "What is the talk mainly about?", o: ["Special features of mangroves and why they matter", "How shrimp farms are built", "The fishing industry in Indonesia", "How to grow trees in salt water at home"], a: 0, e: "Ciri khas mangrove (garam, akar) dan manfaatnya (perlindungan pantai, tempat ikan)."},
+   {q: "According to the professor, how do some mangroves deal with salt?", o: ["They store it in older leaves and then drop them", "They grow only where the water has no salt", "They release it through their flowers", "They need fresh water during the rainy season"], a: 0, e: "\"Others store it in older leaves and then drop those leaves.\""},
+   {q: "Why do many mangrove roots grow above the mud?", o: ["The mud contains very little oxygen", "The mud is too salty for roots", "Fish eat roots that are underground", "It makes the trees grow taller"], a: 0, e: "\"Helps the trees get air, because the mud itself contains very little oxygen.\""},
+   {q: "What can be inferred about replanting mangroves?", o: ["It can benefit local fishing communities", "It is more profitable than shrimp farming", "It stops all storm damage", "It has failed in most villages"], a: 0, e: "Akar menjadi tempat berlindung ikan muda, dan hasil tangkapan membaik dalam beberapa tahun."}
+ ]}
+],
+
+/* ---------- WRITING: Build a Sentence (chunks separated by |, * = given) ---------- */
+build: [
+ {a: "Where did you get that notebook?", r: "*I | bought it | at the bookstore | near | the main gate."},
+ {a: "Why are you leaving so early?", r: "*I | have to | catch the bus | before | it gets dark."},
+ {a: "Have you finished the reading for tomorrow?", r: "*Not yet, | but | I'm planning | to finish it | tonight."},
+ {a: "What did the professor say about the exam?", r: "*She said | that | it will cover | chapters one | to five."},
+ {a: "Can you recommend a good place to study?", r: "*The quiet room | on the third floor | is usually empty | in the morning."},
+ {a: "Do you know when the library closes?", r: "*I'm not sure, | but | I think | it closes | at nine."},
+ {a: "What did Rina ask you?", r: "*She asked me | where | the new lab | is located."},
+ {a: "Did you enjoy the field trip?", r: "*Yes, | it was | the most interesting trip | I have ever | taken."},
+ {a: "Why didn't Budi come to the meeting?", r: "*He | had | a doctor's appointment | that | he couldn't cancel."},
+ {a: "How long have you been learning Python?", r: "*I have been | learning it | for about | two years | now."},
+ {a: "Could you tell me how to get to the gym?", r: "*Go straight | until you see | the library, | and then | turn left."},
+ {a: "Is the workshop open to everyone?", r: "*Only students | who have | registered online | can | join it."},
+ {a: "What do you think about the new schedule?", r: "*I think | it gives us | more time | to work on | our projects."},
+ {a: "Why is the class canceled today?", r: "*The professor | is attending | a conference | in Jakarta | this week."},
+ {a: "Do you know whether the results are out?", r: "*I heard | that | the results | will be posted | on Friday."},
+ {a: "Did anyone help you with the project?", r: "*My roommate, | who studies | computer science, | helped me | fix the code."}
+],
+
+/* ---------- WRITING: Write an Email ---------- */
+email: [
+ {task: `You borrowed a laptop from your school's IT office for a project, but the screen cracked when it fell off your desk. Write an email to the IT office manager, Mr. Rahman.
+In your email:
+• explain what happened
+• apologize and offer a solution
+• ask what you should do next`,
+  model: `Dear Mr. Rahman,
+
+I'm writing to let you know about a problem with the laptop I borrowed from the IT office last week. Yesterday, while I was working on my group project, the laptop slipped off my desk and the screen cracked. It still turns on, but part of the screen is very hard to read.
+
+I'm very sorry about this, and I take full responsibility. I would be happy to pay for the repair, or to have the screen replaced at an authorized service center if you prefer.
+
+Could you please let me know what I should do next? I can bring the laptop to your office any day this week after 2 p.m.
+
+Thank you for your understanding.
+
+Best regards,
+Dimas`},
+ {task: `Your study group meets every Tuesday evening, but you have started a part-time job that conflicts with this time. Write an email to the group leader, Sari.
+In your email:
+• explain your situation
+• suggest another time to meet
+• say how you will catch up on anything you miss`,
+  model: `Hi Sari,
+
+I hope you're doing well. I wanted to let you know that I've just started a part-time job at a café, and my shifts are on Tuesday evenings. Unfortunately, this means I can't join our study group at the usual time anymore.
+
+Would the group be open to meeting on Wednesday or Thursday evening instead? If that doesn't work for everyone, I completely understand.
+
+In the meantime, I'll make sure I don't fall behind. Could someone share the meeting notes in our group chat? I'll read them before each class and send my part of our assignments by Monday.
+
+Thanks so much for understanding.
+
+Best,
+Dimas`},
+ {task: `You attended a guest lecture about artificial intelligence and found it very useful. Write an email to the speaker, Dr. Evans.
+In your email:
+• thank her for the lecture
+• mention one idea you found especially interesting
+• ask a question about a related topic`,
+  model: `Dear Dr. Evans,
+
+Thank you very much for your lecture on artificial intelligence last Friday. It was one of the most useful talks I have attended this year.
+
+I was especially interested in your point that AI systems are only as fair as the data they learn from. Your example of the job application software made the idea very clear, and I have already shared it with my classmates.
+
+I would like to ask a related question. I am planning to become a teacher, and I wonder how schools can teach young students to notice bias in AI tools. Do you know any simple activities or resources that would work for students around thirteen years old?
+
+Thank you again for your time and for such an inspiring talk.
+
+Sincerely,
+Dimas`},
+ {task: `The air conditioner in your classroom has been broken for two weeks, and students are finding it difficult to concentrate. Write an email to the school's facilities manager.
+In your email:
+• describe the problem
+• explain how it affects students
+• request a specific action`,
+  model: `Dear Facilities Manager,
+
+I am writing to report a problem in Classroom 3B. The air conditioner there has not been working for two weeks, and the room becomes very hot by late morning, especially when all 32 students are inside.
+
+Because of the heat, many students find it difficult to concentrate, and several have complained of headaches during afternoon lessons. Our teachers have also had to give extra breaks, so we are falling behind in some subjects.
+
+Could you please send a technician to repair the air conditioner this week? If the repair will take longer, we would be grateful for a few portable fans in the meantime.
+
+Thank you for your attention to this matter.
+
+Yours sincerely,
+Dimas
+Class Representative, 3B`}
+],
+
+/* ---------- WRITING: Writing for an Academic Discussion ---------- */
+disc: [
+ {prof: {name: "Dr. Amalia (Education)", t: `This week we're discussing technology in schools. Some schools now allow students to use AI tools, such as chatbots, for homework, while others ban them completely. Which policy do you think is better for students' learning, and why?`},
+  posts: [{name: "Kevin", t: `I think schools should ban them. If students can ask a chatbot for every answer, they will never learn how to think through a problem on their own.`},
+          {name: "Nadia", t: `I disagree. AI tools are part of the real world now. Schools should teach students how to use them responsibly instead of pretending they don't exist.`}],
+  model: `In my view, schools should allow AI tools for homework, but with clear rules. I understand Kevin's concern that students may stop thinking for themselves. However, banning AI completely is not realistic, because students can use these tools on their phones anyway. A better approach is to teach them to use AI as a tutor rather than an answer machine. For example, a teacher could ask students to submit the questions they asked a chatbot and explain why they agreed or disagreed with its answers. This way, students practice critical thinking and also learn a skill they will need at work. As Nadia says, AI is already part of the real world, so schools should prepare students for it instead of ignoring it.`},
+ {prof: {name: "Dr. Wibowo (Urban Planning)", t: `Many cities must decide how to spend their transportation budgets. Should a city invest mainly in public transportation, such as buses and trains, or in building better roads for private cars? Explain your position.`},
+  posts: [{name: "Lucas", t: `I believe the city should focus on public transportation. More buses and trains mean fewer cars on the road, which reduces both traffic jams and air pollution.`},
+          {name: "Mei", t: `I'm not so sure. Many people live in areas that buses don't reach, and they depend on their cars. Better roads help everyone, including the buses that use them.`}],
+  model: `I agree with Lucas that public transportation should be the main priority. Building more roads often attracts more cars, so traffic can return to the same level within a few years. In contrast, a reliable bus or train system moves many more people using the same amount of space. My own city is a good example: after a new bus line opened along the main road, many of my classmates stopped asking their parents to drive them to school, and the morning traffic became noticeably lighter. Mei makes a fair point that some areas are not served by buses. However, I think the solution is to extend the public network to those areas, not to spend most of the budget on roads for private cars.`},
+ {prof: {name: "Dr. Siregar (Educational Psychology)", t: `Some educators believe that students learn best when they work in groups, while others think individual study is more effective. Which approach do you think helps students learn more, and why?`},
+  posts: [{name: "Arif", t: `Group work helps me the most. When I have to explain an idea to my classmates, I discover what I don't understand yet.`},
+          {name: "Grace", t: `I prefer studying alone. In many groups, one or two people do all the work while the others just watch.`}],
+  model: `Personally, I believe students learn more in groups, as long as the group work is well organized. Like Arif, I find that explaining a concept to someone else is the fastest way to discover the gaps in my own understanding. Groups also show students different ways of solving the same problem. When my study group prepared for a statistics exam, one friend drew a simple diagram that finally made a difficult topic clear to me. Grace is right that some members can become passive. However, this problem can be solved if each member has a specific role, such as note-taker or presenter, and if the teacher grades individual contributions. With these rules, group learning combines the benefits of discussion with personal responsibility.`}
+],
+
+/* ---------- SPEAKING: Listen and Repeat ---------- */
+repeat: [
+ {ctx: "A guide is showing new students around the campus library.", w: "woman", s: [
+   "Welcome to the campus library.",
+   "The help desk is on your right.",
+   "You can borrow up to ten books at a time.",
+   "Group study rooms must be booked online.",
+   "Please keep your phone on silent in the reading area.",
+   "Books that are returned late will result in a small fine.",
+   "If you need help finding a source, ask one of the librarians at the front desk."]},
+ {ctx: "An instructor is explaining safety rules in a science lab.", w: "man", s: [
+   "Please put on your safety glasses.",
+   "Do not eat or drink in the lab.",
+   "Wash your hands before you leave the room.",
+   "Tell the instructor immediately if anything breaks.",
+   "Keep your notebook away from the chemicals.",
+   "The fire extinguisher is next to the main door.",
+   "At the end of the session, return all equipment to the cabinet where you found it."]},
+ {ctx: "A teacher is speaking at the first meeting of a coding club.", w: "woman", s: [
+   "Thanks for joining the coding club.",
+   "We meet every Wednesday after school.",
+   "Each team will build a small app this term.",
+   "You don't need any experience to take part.",
+   "Please save your work in the shared folder.",
+   "Ask your teammates for help before you ask the teacher.",
+   "At the end of the term, every team will present its app to the whole school."]}
+],
+
+/* ---------- SPEAKING: Take an Interview ---------- */
+interview: [
+ {topic: "Study habits and technology", qs: [
+   {q: "Thank you for joining this interview. To start, could you tell me how you usually prepare for an important test?",
+    sample: "Usually, I start about a week before the test. First, I make a short summary of each chapter, and then I test myself with practice questions instead of just rereading my notes. Before my last statistics exam, for example, I did two practice tests and reviewed every mistake. I find this helps me remember much more than studying the night before."},
+   {q: "Do you prefer studying alone or with other people? Why?",
+    sample: "I prefer studying alone for most subjects, because I can control my own pace and avoid distractions. For skills that need practice with others, like speaking English, I like working with a friend. When I prepared for a presentation last year, practicing with a classmate helped me notice mistakes I couldn't hear myself."},
+   {q: "Some people say that phones are the biggest distraction for students today. Do you agree?",
+    sample: "I mostly agree. Phones send constant notifications, and even a short message can break your concentration for several minutes. On the other hand, phones can also be useful learning tools, for example for dictionaries or educational apps. So I think the problem isn't the phone itself, but how students manage it, like turning off notifications while studying."},
+   {q: "If your school could offer one new course, what should it be, and how would it help students?",
+    sample: "I think schools should offer a course on artificial intelligence and digital literacy. Students already use AI tools every day, but many don't understand how they work or when they make mistakes. In this course, students could build simple projects and learn to check information carefully. That would make them smarter users, and maybe even future developers."}]},
+ {topic: "Your community", qs: [
+   {q: "Can you describe a place in your hometown that you like to visit?",
+    sample: "One of my favorite places in my hometown is a small beach about twenty minutes from my house. It's quiet in the early morning, so I like to walk there and think. You can also watch the fishing boats coming back with their catch. It's a place where I can relax before a busy day."},
+   {q: "What is one change that would make your neighborhood a better place to live?",
+    sample: "I think my neighborhood would be better with a small public park. Right now, children play in the street because there's no safe open space, and adults don't have a place to exercise. A park with trees and a few benches would keep the area cooler and give neighbors a place to meet each other."},
+   {q: "Do you think young people should be required to do volunteer work? Why or why not?",
+    sample: "I think volunteer work should be encouraged, but not required. When students choose an activity they care about, they usually work harder and learn more. My friends who joined a reading program because they wanted to were much more committed than students who only needed a certificate. Schools could reward volunteering instead of forcing it."},
+   {q: "How has technology changed the way people in your community communicate?",
+    sample: "Technology has made communication much faster. Most families now use group chats to share news, organize events, and even sell things. Our neighborhood group chat, for example, helped us organize a clean-up day in just a few hours. However, some older people still prefer face-to-face conversations, so it's important not to leave them behind."}]},
+ {topic: "Work and teaching", qs: [
+   {q: "What kind of job would you like to have in five years?",
+    sample: "In five years, I hope to be teaching coding and AI at a school that uses project-based learning. I enjoy explaining technical ideas in simple ways, and I love seeing students build something real. I'd also like to lead a coding club where students create apps that solve problems in their own community."},
+   {q: "Tell me about a teacher who influenced you. What made that teacher effective?",
+    sample: "The teacher who influenced me most was my high school math teacher. She never just gave us the answer; she asked questions until we found it ourselves. She was also very patient with students who were struggling. Because of her, I learned that a good teacher makes students confident enough to make mistakes."},
+   {q: "Some people think students learn more from projects than from exams. What is your opinion?",
+    sample: "I believe students often learn more from projects, because they have to apply knowledge instead of just memorizing it. When students build a simple app, for example, they practice coding, teamwork, and problem-solving at the same time. Exams are still useful for checking basic knowledge, though, so the best approach is to combine both."},
+   {q: "If you had to teach a ten-year-old something about artificial intelligence, what would you teach first, and how?",
+    sample: "First, I would teach the idea that AI learns from examples. I'd start with a simple game: I show the child pictures of cats and dogs and ask them to make a rule to tell them apart. Then I'd explain that a computer does something similar, but with thousands of pictures. That helps children understand why AI can make mistakes when its examples are bad."}]}
+]
+};
+</script>
 <script>
 (function(){
 /* ---------- storage ---------- */
@@ -669,22 +1274,9 @@ struct:[
 {q:'She <u>has taught</u><sup>A</sup> English <u>at</u><sup>B</sup> that school <u>since</u><sup>C</sup> five <u>years</u><sup>D</sup>.',o:['A','B','C','D'],a:2,fixed:1,e:'Untuk durasi gunakan "for": "for five years". "Since" dipakai untuk titik waktu (since 2020).'},
 {q:'Machine learning models <u>become</u><sup>A</sup> more <u>accurate</u><sup>B</sup> as <u>they</u><sup>C</sup> <u>receives</u><sup>D</sup> more data.',o:['A','B','C','D'],a:3,fixed:1,e:'"They" adalah subjek jamak, jadi yang benar "receive".'},
 {q:'Good teachers explain concepts <u>clear</u><sup>A</sup>, <u>listen</u><sup>B</sup> to students, and <u>give</u><sup>C</sup> <u>useful</u><sup>D</sup> feedback.',o:['A','B','C','D'],a:0,fixed:1,e:'Yang menerangkan kata kerja "explain" harus adverb, jadi yang benar "clearly".'}
-],
-reading:[
-{q:'What is the passage mainly about?',o:['How to become an AI engineer','Why and how AI literacy is being taught in schools','The history of university AI laboratories','The dangers of translation apps'],a:1,e:'Paragraf 1 membahas AI literacy sebagai keterampilan dasar, dan paragraf 2 membahas peran guru dalam mengajarkannya.'},
-{q:'The word "shift" in paragraph 2 is closest in meaning to …',o:['change','problem','schedule','tool'],a:0,e:'"This shift" merujuk pada perubahan menuju pengajaran AI literacy.'},
-{q:'According to the passage, the aim of AI literacy is to …',o:['turn every child into an engineer','replace lectures completely','help students understand how AI makes decisions and where it can fail','teach students to build video apps'],a:2,e:'Kalimat "Rather, it is to help young people understand how these systems make decisions, where they can fail…"'},
-{q:'What can be inferred about the image classifier activity?',o:['It always works perfectly','Students learn from the model\'s mistakes','It is too difficult for students','It does not need any data'],a:1,e:'Kesalahan model yang mengejutkan membuat murid "discover for themselves", yaitu belajar dari kesalahan tersebut.'},
-{q:'The word "it" in "However, it requires teachers…" refers to …',o:['a lecture','the data','hands-on discovery','the model'],a:2,e:'Kata "it" merujuk pada "This kind of hands-on discovery" di kalimat sebelumnya.'}
 ]
 };
-const LISTEN=[
-{lines:[['rounded','Have you finished preparing the slides for tomorrow\'s coding workshop?'],['airy','Not yet. I still need to add the examples, but I\'ll stay late tonight to get them done.']],q:'What will the woman probably do?',o:['Cancel the workshop','Work late to finish the slides','Ask the man to add examples','Present without slides'],a:1},
-{lines:[['airy','The computer lab is so crowded today. Should we move the class to the library?'],['rounded','That\'s a good idea, but the library doesn\'t have enough power outlets for all the laptops.']],q:'What does the man imply?',o:['The library is closed','The library is not suitable for laptops','He prefers the computer lab','The class should be cancelled'],a:1},
-{lines:[['rounded','I can\'t believe the robotics team won first place!'],['airy','Neither can I. They only started practicing two months ago.']],q:'What does the woman mean?',o:['She is also surprised','She doesn\'t believe the news','She thinks two months is long','She wanted to join the team'],a:0},
-{lines:[['airy','Did you understand Mr. Hadi\'s explanation of neural networks?'],['rounded','Only partly. I think I\'ll need to go over my notes again.']],q:'What does the man mean?',o:['He understood everything','He lost his notes','He needs to review the material','He will ask Mr. Hadi to repeat it'],a:2}
-];
-const LABEL={twk:'TWK',tiu:'TIU',tkp:'TKP',snt:'SNT',struct:'Structure',reading:'Reading'};
+const LABEL={twk:'TWK',tiu:'TIU',tkp:'TKP',snt:'SNT',struct:'Structure'};
 function bank(k){return (BANK[k]||[]).concat((S.extra&&S.extra[k])||[]);}
 
 /* ---------- game ---------- */
@@ -693,7 +1285,7 @@ const WORLDS=[
  {tab:'tiu',quiz:'tiu',mat:'tiu',name:'Menara Logika',sub:'TIU'},
  {tab:'tkp',quiz:'tkp',mat:'tkp',name:'Balai Pelayanan',sub:'TKP'},
  {tab:'snt',quiz:'snt',mat:'snt',name:'Akademi SNT',sub:'Materi SNT'},
- {tab:'toefl',quiz:'struct',mat:'toefl',name:'English Island',sub:'TOEFL ITP'}
+ {tab:'toefl',quiz:'ibt',mat:'toefl',name:'English Island',sub:'TOEFL iBT'}
 ];
 const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 const TITLES=['Pelamar Pemula','Pejuang Belajar','Penjelajah Soal','Pemburu Passing Grade','Calon ASN Tangguh','Guru Koding Siaga','Master SKD','ASN Guru SNT'];
@@ -781,7 +1373,8 @@ function renderBadges(){
 function showTab(id){
   $$('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===id?'true':'false'));
   $$('section.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+id));
-  S.tab=id;save();
+  S.tab=id;save();hush();
+  if(id==='toefl')renderIbtStats();
   if(id==='home')renderStats();
 }
 $$('nav.tabs button').forEach(b=>b.onclick=()=>{showTab(b.dataset.tab);window.scrollTo({top:0});});
@@ -916,24 +1509,670 @@ function startSim(){
 }
 $('#simStart').onclick=startSim;
 
-/* ---------- listening ---------- */
-let tts=null;
-function renderListening(){
-  const host=$('#listenHost');host.innerHTML='';
-  LISTEN.forEach((it,n)=>{
-    const c=el('div');c.style.cssText='padding:12px 0;border-bottom:1px solid var(--line)';
-    const row=el('div','row');const play=el('button','btn sm','Putar percakapan '+(n+1));play.hidden=!tts;
-    play.onclick=()=>{if(!tts)return;play.disabled=true;tts.speak(it.lines.map(l=>({text:l[1],voice:l[0],language:'en'})),{rate:.95}).catch(()=>{}).finally(()=>{play.disabled=false;});};
-    const trBtn=el('button','btn ghost sm','Transkrip');const tr=el('div','transcript');tr.hidden=true;
-    it.lines.forEach(l=>tr.append(el('div',null,(l[0]==='airy'?'Woman: ':'Man: ')+l[1])));
-    trBtn.onclick=()=>{tr.hidden=!tr.hidden;};
-    if(!tts)row.append(el('span','small muted','Percakapan '+(n+1)));
-    row.append(play,trBtn);
-    const q=el('div','qtext',it.q);q.style.marginTop='8px';const ops=el('div','opts');const exp=el('div','exp');exp.hidden=true;
-    it.o.forEach((o,k)=>{const b=optButton(o,k,true);b.onclick=()=>{[...ops.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('right');});if(k!==it.a)b.classList.add('wrong');else gain(10,'Listening tepat');exp.textContent=k===it.a?'Benar! ':'Kunci: '+L5[it.a]+'. Baca transkripnya untuk melihat petunjuknya.';exp.hidden=false;tr.hidden=false;};ops.append(b);});
-    c.append(row,tr,q,ops,exp);host.append(c);
+/* ================= ENGLISH: TOEFL iBT (format 2026) ================= */
+let tts=null,dict=null,dictSink=null;
+const TD=window.TOEFL_DATA||{};
+S.ibt=Object.assign({plan:{},planXP:{},mocks:[],seen:{},sub:'plan'},S.ibt||{});
+const IB={ctest:'Complete the Words',daily:'Read in Daily Life',acad:'Read an Academic Passage',resp:'Listen and Choose a Response',conv:'Listen to a Conversation',ann:'Listen to an Announcement',talk:'Listen to an Academic Talk',build:'Build a Sentence',email:'Write an Email',disc:'Write for an Academic Discussion',repeat:'Listen and Repeat',interview:'Take an Interview'};
+const ibBank=k=>(TD[k]||[]).concat((S.extra&&S.extra['ib-'+k])||[]);
+function pickFrom(k,n){
+  const all=ibBank(k),idx=all.map((_,i)=>i),seen=(S.ibt.seen[k]||[]).filter(i=>i<all.length);
+  let pool=shuffle(idx.filter(i=>!seen.includes(i)));
+  if(pool.length<n){S.ibt.seen[k]=[];pool=pool.concat(shuffle(idx.filter(i=>!pool.includes(i))));}else S.ibt.seen[k]=seen;
+  const pick=pool.slice(0,n);S.ibt.seen[k]=S.ibt.seen[k].concat(pick);save();
+  return pick.map(i=>all[i]);
+}
+const bandOf=p=>p>=95?6:p>=88?5.5:p>=80?5:p>=72?4.5:p>=63?4:p>=54?3.5:p>=45?3:p>=36?2.5:p>=27?2:p>=18?1.5:1;
+const roundHalf=x=>Math.round(x*2)/2;
+const fmtBand=b=>b==null?'–':Number(b).toFixed(1).replace('.',',');
+const fmtNum=x=>String(x).replace('.',',');
+const legacy=b=>b<3.5?'di bawah ±70':b>5?'di atas ±100':'±'+Math.round(70+(b-3.5)*20);
+const wordCount=t=>(t.trim().match(/\S+/g)||[]).length;
+
+/* ---------- audio out: Claude tts, else browser speech ---------- */
+const VOICE={woman:'airy',man:'rounded',prof:'buttery',narr:'glassy',student:'rounded'};
+const WHO={woman:'Woman',man:'Man',prof:'Professor',narr:'Narrator',student:'Student'};
+const synth=('speechSynthesis' in window&&window.SpeechSynthesisUtterance)?window.speechSynthesis:null;
+let enVoices=[];const keepU=[];
+function loadVoices(){if(!synth)return;try{enVoices=synth.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang));}catch(e){}}
+if(synth){loadVoices();try{synth.addEventListener('voiceschanged',loadVoices);}catch(e){}}
+function webVoice(w){
+  if(!enVoices.length)return null;
+  const us=enVoices.filter(v=>/US/i.test(v.lang)),pool=us.length?us:enVoices;
+  const fem=pool.filter(v=>/female|zira|aria|jenny|samantha|susan|hazel|libby|sonia|michelle|ava|allison|emma|google us english/i.test(v.name));
+  const mal=pool.filter(v=>/\bmale\b|david|mark|guy|daniel|alex|fred|ryan|eric|christopher|andrew|brian/i.test(v.name));
+  if(w==='woman')return fem[0]||pool[0];
+  if(w==='prof')return fem[1]||mal[1]||pool[2]||pool[0];
+  if(w==='narr')return mal[1]||mal[0]||pool[1]||pool[0];
+  return mal[0]||pool[1]||pool[0];
+}
+const canSpeak=()=>!!tts||!!synth;
+function say(lines,rate){
+  rate=rate||.95;
+  if(tts)return tts.speak(lines.map(l=>({text:l.t,voice:VOICE[l.w]||'buttery',language:'en'})),{rate});
+  if(!synth)return Promise.reject({code:'unavailable'});
+  return new Promise((res,rej)=>{
+    try{synth.cancel();}catch(e){}
+    keepU.length=0;const parts=[];
+    lines.forEach(l=>(l.t.match(/[^.!?]+[.!?]+["')]*|[^.!?]+$/g)||[l.t]).forEach(s=>{s=s.trim();if(s)parts.push({w:l.w,t:s});}));
+    if(!parts.length){res();return;}
+    parts.forEach((p,i)=>{
+      const u=new SpeechSynthesisUtterance(p.t);u.lang='en-US';u.rate=rate;const v=webVoice(p.w);if(v)u.voice=v;
+      u.pitch=p.w==='woman'?1.1:(p.w==='man'||p.w==='student')?.9:1;
+      u.onerror=ev=>{if(ev.error==='interrupted'||ev.error==='canceled')rej({code:'stopped'});else if(i===parts.length-1)res();};
+      if(i===parts.length-1)u.onend=()=>res();
+      keepU.push(u);synth.speak(u);
+    });
   });
 }
+function hush(){
+  try{if(tts){const p=tts.stop();if(p&&p.catch)p.catch(()=>{});}}catch(e){}
+  try{if(synth)synth.cancel();}catch(e){}
+}
+function transcriptNode(lines){
+  const t=el('div','transcript');
+  lines.forEach(l=>{const d=el('div');d.append(el('b',null,(WHO[l.w]||'Speaker')+': '),document.createTextNode(l.t));t.append(d);});
+  return t;
+}
+/* play button; calls o.onEnd(failed) once, when audio ends, fails, or is skipped */
+function audioBlock(lines,o){
+  const w=el('div','row');w.style.margin='2px 0 12px';
+  const play=el('button','btn sm',o.label||'Putar audio');
+  const skip=el('button','btn ghost sm',o.skipLabel||'Tampilkan soal');skip.hidden=true;
+  const st=el('span','small muted');
+  let ended=false,played=false,tok=0;
+  const end=failed=>{if(ended)return;ended=true;skip.hidden=true;o.onEnd(!!failed);};
+  if(!canSpeak()){st.textContent='Audio tidak tersedia di perangkat ini, jadi teksnya ditampilkan.';w.append(st);setTimeout(()=>end(true),0);return w;}
+  play.onclick=()=>{
+    if(o.test&&played)return;played=true;const my=++tok;
+    if(o.test)play.disabled=true;else play.textContent='Putar ulang';
+    st.textContent='Sedang diputar…';skip.hidden=ended;
+    say(lines,o.rate).then(()=>{if(my!==tok)return;st.textContent='';end(false);})
+      .catch(()=>{if(my!==tok)return;st.textContent=ended?'':'Audio tidak bisa diputar.';end(true);});
+  };
+  skip.onclick=()=>{hush();st.textContent='';end(false);};
+  w.append(play,skip,st);
+  if(o.test)setTimeout(()=>{if(w.isConnected&&!played)play.click();},350);
+  return w;
+}
+
+/* ---------- audio in: Claude dictation, else browser speech recognition ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+const micAvailable=()=>!!dict||!!SR;
+function micSession(onText){ /* call straight from a click */
+  let fin='',part='',ended=false,heard=false,stopping=false,resolve;
+  const done=new Promise(r=>resolve=r);
+  const cur=()=>(fin+' '+part).trim();
+  const show=()=>{if(onText)onText(cur());};
+  const sink={partial:t=>{part=t||'';show();},final:t=>{if(t)fin=(fin+' '+t).trim();part='';show();},state:on=>{if(on)heard=true;else if(heard||stopping)end();}};
+  function end(){if(ended)return;ended=true;if(dictSink===sink)dictSink=null;resolve(cur());}
+  if(dict){
+    dictSink=sink;
+    dict.start().catch(()=>end());
+    return {done,stop:()=>{stopping=true;dict.stop().catch(()=>{}).finally(()=>setTimeout(end,600));return done;}};
+  }
+  if(SR){
+    let r;try{r=new SR();}catch(e){end();return {done,stop:()=>done};}
+    r.lang='en-US';r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
+    r.onresult=e=>{part='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin=(fin+' '+x[0].transcript).trim();else part+=x[0].transcript;}show();};
+    r.onerror=()=>{};r.onend=()=>end();
+    try{r.start();}catch(e){end();}
+    return {done,stop:()=>{stopping=true;try{r.stop();}catch(e){end();}setTimeout(end,1500);return done;}};
+  }
+  end();return {done,stop:()=>done};
+}
+const NUMW={'0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten','11':'eleven','12':'twelve'};
+const normW=t=>t.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean).map(w=>NUMW[w]||w);
+function wordMatch(target,heard){
+  const a=normW(target),b=normW(heard),n=a.length,m=b.length;
+  const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let x=n-1;x>=0;x--)for(let y=m-1;y>=0;y--)dp[x][y]=a[x]===b[y]?dp[x+1][y+1]+1:Math.max(dp[x+1][y],dp[x][y+1]);
+  const hit=new Array(n).fill(false);let x=0,y=0;
+  while(x<n&&y<m){if(a[x]===b[y]){hit[x]=true;x++;y++;}else if(dp[x+1][y]>=dp[x][y+1])x++;else y++;}
+  return {pct:Math.round(dp[0][0]/Math.max(n,m,1)*100),marks:a.map((w,k)=>[w,hit[k]])};
+}
+
+/* ---------- task: multiple choice runner ---------- */
+const score=res=>({got:res.filter(x=>x.ok).length,max:res.length,detail:res,kind:'mc'});
+function mcRun(box,qs,o){
+  let i=0,chosen=null;const res=[];
+  function show(){
+    const it=qs[i];chosen=null;box.innerHTML='';
+    const h=el('div','qhead');h.append(el('span',null,`Soal ${i+1} dari ${qs.length}`));
+    const area=el('div');box.append(h,area);
+    const ask=failed=>{
+      const who=`${WHO[it.w]||'Speaker'}: ${it.say}`;
+      if(it.say&&failed)area.append(el('div','transcript',who));
+      const qt=el('div','qtext',it.q);const ops=el('div','opts');const exp=el('div','exp');exp.hidden=true;
+      const next=el('button','btn',i+1<qs.length?'Berikutnya':'Selesai');next.hidden=true;next.style.marginTop='12px';
+      it.o.forEach((t,k)=>{const b=optButton(t,k,true);b.onclick=()=>{
+        chosen=k;
+        if(o.test){[...ops.children].forEach((x,j)=>x.classList.toggle('sel',j===k));next.hidden=false;return;}
+        [...ops.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('right');});
+        const ok=k===it.a;if(ok)bump('correct');else b.classList.add('wrong');
+        exp.innerHTML='';exp.append(el('b',null,ok?'Benar. ':'Belum tepat. '),document.createTextNode(it.e||''));
+        if(it.say&&!failed){const t=el('div','transcript',who);exp.append(t);}
+        exp.hidden=false;next.hidden=false;next.focus({preventScroll:true});
+      };ops.append(b);});
+      next.onclick=()=>{res.push({ok:chosen===it.a,it,chosen});i++;if(i<qs.length)show();else o.done(res);};
+      area.append(qt,ops,exp,next);
+    };
+    if(it.say)area.append(audioBlock([{w:it.w,t:it.say}],{test:o.test,skipLabel:'Tampilkan pilihan',onEnd:ask}));
+    else ask(false);
+  }
+  show();
+  return {collect:()=>{const r=res.slice();for(let k=r.length;k<qs.length;k++){const c=k===i?chosen:null;r.push({ok:c!=null&&c===qs[k].a,it:qs[k],chosen:c});}return r;}};
+}
+
+/* ---------- task: Complete the Words (C-test) ---------- */
+function makeCtest(text){
+  const m=text.match(/^.*?[.!?]\s+/);const head=m?m[0]:'';const rest=text.slice(head.length);
+  let count=0;const gaps=[];
+  const parts=rest.split(/(\s+)/).map(tok=>{
+    if(!tok||/^\s+$/.test(tok))return {t:tok};
+    const mm=tok.match(/^([A-Za-z]+)([^A-Za-z]*)$/);
+    if(!mm||mm[1].length<2||gaps.length>=10)return {t:tok};
+    count++;if(count%2)return {t:tok};
+    const w=mm[1],keep=Math.floor(w.length/2),g={keep:w.slice(0,keep),miss:w.slice(keep),tail:mm[2]};
+    gaps.push(g);return {g};
+  });
+  return {head,parts,gaps};
+}
+function ctestTask(box,item,o){
+  box.innerHTML='';
+  const {head,parts,gaps}=makeCtest(item.text);
+  const wrap=el('div','passage ctest');wrap.append(el('h4',null,item.title));
+  const p=el('p');p.append(document.createTextNode(head));const inputs=[];
+  parts.forEach(pt=>{
+    if(!pt.g){p.append(document.createTextNode(pt.t));return;}
+    const g=pt.g,span=el('span','gw');span.append(document.createTextNode(g.keep));
+    const inp=document.createElement('input');inp.className='gap';inp.maxLength=g.miss.length;inp.style.setProperty('--n',g.miss.length);
+    inp.autocomplete='off';inp.setAttribute('autocapitalize','off');inp.spellcheck=false;inp.placeholder='_'.repeat(g.miss.length);
+    inp.setAttribute('aria-label',`${g.keep}, ${g.miss.length} huruf hilang`);
+    inp.addEventListener('input',()=>{if(inp.value.length>=g.miss.length){const nx=inputs[inputs.indexOf(inp)+1];if(nx)nx.focus();}});
+    span.append(inp);if(g.tail)span.append(document.createTextNode(g.tail));inputs.push(inp);p.append(span);
+  });
+  wrap.append(p);
+  const collect=()=>{const det=gaps.map((g,i)=>{const v=inputs[i].value.trim().toLowerCase();return {g,v,ok:v===g.miss.toLowerCase()};});return {got:det.filter(d=>d.ok).length,max:gaps.length,detail:det,kind:'ctest'};};
+  const btn=el('button','btn',o.test?'Berikutnya':'Periksa jawaban');let fin=false;
+  btn.onclick=()=>{if(fin)return;fin=true;const r=collect();
+    if(!o.test){inputs.forEach((inp,i)=>{const d=r.detail[i];inp.disabled=true;inp.classList.add(d.ok?'right':'wrong');if(d.ok)bump('correct');else inp.after(el('span','fix',d.g.miss));});btn.hidden=true;}
+    o.done(r);};
+  box.append(el('p','small muted','Lengkapi huruf yang hilang. Jumlah garis bawah sama dengan jumlah huruf yang hilang.'),wrap,btn);
+  return {collect};
+}
+
+/* ---------- tasks: reading sets, listening ---------- */
+function readTask(box,set,kind,o){
+  box.innerHTML='';
+  const doc=el('div',kind==='daily'?'doc':'passage');doc.append(el('h4',null,set.title));
+  if(kind==='daily')doc.append(el('div',null,set.text));else set.text.split(/\n\s*\n/).forEach(t=>doc.append(el('p',null,t.trim())));
+  const qb=el('div');box.append(doc,qb);
+  const run=mcRun(qb,set.qs.map(prep),{test:o.test,done:res=>o.done(score(res))});
+  return {collect:()=>score(run.collect())};
+}
+function respTask(box,items,o){
+  const qs=items.map(it=>prep({say:it.say,w:it.w,q:'Pilih tanggapan yang paling tepat.',o:it.o,a:it.a,e:it.e}));
+  const run=mcRun(box,qs,{test:o.test,done:res=>o.done(score(res))});
+  return {collect:()=>score(run.collect())};
+}
+function listenTask(box,set,o){
+  box.innerHTML='';
+  const tr=transcriptNode(set.lines);tr.hidden=true;const qb=el('div');let run=null;
+  const withLines=r=>Object.assign(r,{lines:set.lines});
+  const start=failed=>{if(run)return;if(failed)tr.hidden=false;
+    run=mcRun(qb,set.qs.map(prep),{test:o.test,done:res=>{if(!o.test)tr.hidden=false;o.done(withLines(score(res)));}});};
+  box.append(el('div','speaker',set.title),audioBlock(set.lines,{test:o.test,onEnd:start}),tr,qb);
+  return {collect:()=>withLines(run?score(run.collect()):score(set.qs.map(it=>({ok:false,it:prep(it),chosen:null}))))};
+}
+
+/* ---------- task: Build a Sentence ---------- */
+function buildTask(box,items,o){
+  let i=0,curCollect=null;const det=[];
+  const res=d=>({got:d.filter(x=>x.ok).length,max:items.length,detail:d,kind:'build'});
+  function show(){
+    const it=items[i];box.innerHTML='';
+    const parts=it.r.split('|').map(s=>s.trim());let endP='';
+    const lm=parts[parts.length-1].match(/^(.*?)([.?!])$/);if(lm){parts[parts.length-1]=lm[1];endP=lm[2];}
+    const chunks=parts.map(t=>({t:t.replace(/^\*/,''),given:t.startsWith('*')}));
+    const order=chunks.map((_,k)=>k).filter(k=>!chunks[k].given);
+    let sh=shuffle(order.slice());for(let g=0;g<6&&sh.length>1&&sh.join()===order.join();g++)sh=shuffle(order.slice());
+    const slots=chunks.map((c,k)=>c.given?k:null);let locked=false;
+    const h=el('div','qhead');h.append(el('span',null,`Kalimat ${i+1} dari ${items.length}`));
+    const qa=el('div','doc');qa.append(el('span','speaker','A'),document.createTextNode(it.a));
+    const line=el('div','slots'),pool=el('div','chips'),fb=el('div','exp');fb.hidden=true;
+    const btn=el('button','btn',o.test?(i+1<items.length?'Berikutnya':'Selesai'):'Periksa');btn.style.marginTop='6px';
+    const correct=chunks.map(c=>c.t).join(' ')+endP;
+    const yours=()=>slots.map(v=>v==null?'___':chunks[v].t).join(' ')+endP;
+    curCollect=()=>({ok:yours()===correct,yours:yours(),correct,a:it.a});
+    function draw(){
+      line.innerHTML='';line.append(el('span','speaker','B'));
+      slots.forEach((v,si)=>{
+        if(v==null){line.append(el('span','blank'));return;}
+        const c=chunks[v],b=el('button','chip'+(c.given?' given':''),c.t);b.type='button';
+        if(c.given||locked)b.disabled=true;else b.onclick=()=>{slots[si]=null;draw();};
+        line.append(b);
+      });
+      if(endP)line.append(el('span',null,endP));
+      pool.innerHTML='';
+      sh.forEach(k=>{if(slots.includes(k))return;const b=el('button','chip',chunks[k].t);b.type='button';b.disabled=locked;b.onclick=()=>{const si=slots.indexOf(null);if(si<0)return;slots[si]=k;draw();};pool.append(b);});
+      btn.disabled=!o.test&&!locked&&slots.includes(null);
+    }
+    btn.onclick=()=>{
+      if(o.test||locked){det.push(curCollect());curCollect=null;i++;if(i<items.length)show();else o.done(res(det.slice()));return;}
+      locked=true;const r=curCollect();draw();if(r.ok)bump('correct');
+      fb.innerHTML='';fb.append(el('b',null,r.ok?'Benar. ':'Belum tepat. '));if(!r.ok)fb.append(document.createTextNode('Susunan yang benar: '+correct));
+      fb.hidden=false;btn.disabled=false;btn.textContent=i+1<items.length?'Berikutnya':'Selesai';
+    };
+    draw();
+    box.append(h,el('p','small muted','Susun potongan kata menjadi tanggapan B yang tepat. Klik potongan untuk memasang, klik lagi untuk melepas.'),qa,line,pool,fb,btn);
+  }
+  show();
+  return {collect:()=>{const d=det.slice();if(curCollect&&d.length<items.length)d.push(curCollect());while(d.length<items.length)d.push({ok:false});return res(d);}};
+}
+
+/* ---------- task: Write an Email / Academic Discussion ---------- */
+function writeTask(box,item,kind,o){
+  box.innerHTML='';const mins=kind==='email'?7:10;
+  const d=el('div','doc');
+  if(kind==='email')d.append(el('div',null,item.task));
+  else{const p=el('div');p.append(el('b',null,item.prof.name),el('div',null,item.prof.t));d.append(p);
+    item.posts.forEach(x=>{const q=el('div');q.style.marginTop='12px';q.append(el('b',null,x.name),el('div',null,x.t));d.append(q);});}
+  const h=el('div','qhead');const wc=el('span','wc','0 kata');const tm=el('span','timer');h.append(wc,tm);
+  const ta=el('textarea','big');ta.style.minHeight='220px';ta.spellcheck=false;ta.setAttribute('aria-label',kind==='email'?'Email kamu':'Tanggapan kamu');
+  ta.placeholder=kind==='email'?'Dear …,':'In my view, …';
+  ta.oninput=()=>{wc.textContent=wordCount(ta.value)+' kata';};
+  const btn=el('button','btn',o.test?'Kirim':'Selesai menulis');btn.style.marginTop='10px';
+  let left=mins*60,fin=false,iv=null;
+  const tick=()=>{if(!box.isConnected||fin){clearInterval(iv);return;}const v=Math.max(0,left);tm.textContent=left>0?`Sisa ${Math.floor(v/60)}:${String(v%60).padStart(2,'0')}`:'Waktu habis';left--;};
+  if(!o.test){tick();iv=setInterval(tick,1000);}
+  const collect=()=>({rubric:kind,item,text:ta.value});
+  btn.onclick=()=>{if(fin)return;fin=true;clearInterval(iv);ta.readOnly=true;btn.hidden=true;o.done(collect());};
+  box.append(el('p','small muted',kind==='email'?'Tulis email yang menjawab semua poin. Waktu 7 menit.':'Tulis tanggapanmu untuk diskusi kelas ini, minimal 100 kata. Waktu 10 menit.'),d,h,ta,btn);
+  return {collect};
+}
+
+/* ---------- task: Listen and Repeat ---------- */
+function repeatTask(box,set,o){
+  let i=0,cur=null;const det=[];
+  const res=()=>({got:det.reduce((a,d)=>a+d.pct,0)/100,max:set.s.length,detail:det.slice(),kind:'repeat'});
+  function show(){
+    const s=set.s[i];box.innerHTML='';cur={s,pct:0,heard:''};
+    const h=el('div','qhead');h.append(el('span',null,`Kalimat ${i+1} dari ${set.s.length}`));
+    const tgt=el('div','qtext');tgt.hidden=true;
+    const live=el('div','partial');
+    const rec=el('button','btn','Rekam ucapanku');rec.hidden=true;
+    const reveal=el('button','btn ghost','Sudah kuucapkan, tampilkan kalimatnya');reveal.hidden=true;
+    const rate=el('div','row');rate.hidden=true;
+    const fb=el('div','exp');fb.hidden=true;
+    const nb=el('button','btn',i+1<set.s.length?'Berikutnya':'Selesai');nb.hidden=true;nb.style.marginTop='12px';nb.onclick=next;
+    let sess=null,scored=false;
+    const record=pct=>{if(scored)return;scored=true;cur.pct=pct;det.push(cur);if(pct>=80&&!o.test)bump('correct');if(o.test)next();else nb.hidden=false;};
+    const evaluate=text=>{
+      if(!text){live.textContent='Tidak ada suara yang tertangkap. Coba rekam lagi.';rec.hidden=false;return;}
+      const r=wordMatch(s,text);
+      if(o.test){if(cur)cur.heard=text;record(r.pct);return;}
+      live.textContent='';tgt.hidden=false;tgt.innerHTML='';r.marks.forEach(([w,ok])=>tgt.append(el('span',ok?'hit':'miss',w),document.createTextNode(' ')));
+      fb.innerHTML='';fb.append(el('b',null,`Ketepatan ${r.pct}%. `),document.createTextNode(`Yang tertangkap: "${text}". `+(r.pct>=90?'Bagus sekali.':r.pct>=70?'Hampir. Perhatikan kata yang dicoret.':'Dengarkan lagi, pecah jadi 2–3 potongan, lalu coba lagi.')));
+      fb.hidden=false;record(r.pct);rec.hidden=false;rec.textContent='Coba lagi';
+    };
+    const audio=audioBlock([{w:set.w,t:s}],{test:o.test,rate:.9,label:'Dengarkan kalimat',skipLabel:'Lewati audio',onEnd:failed=>{
+      if(failed){tgt.hidden=false;tgt.textContent=s;}
+      if(micAvailable())rec.hidden=false;else reveal.hidden=false;}});
+    rec.onclick=()=>{
+      if(sess){rec.disabled=true;sess.stop();return;}
+      hush();live.textContent='Mendengarkan…';rec.textContent='Selesai bicara';
+      const my=micSession(t=>{live.textContent=t||'Mendengarkan…';});sess=my;
+      setTimeout(()=>{if(sess===my)my.stop();},15000);
+      my.done.then(t=>{if(sess!==my)return;sess=null;rec.disabled=false;rec.textContent='Rekam ucapanku';rec.hidden=true;if(box.isConnected)evaluate(t);});
+    };
+    reveal.onclick=()=>{reveal.hidden=true;tgt.hidden=false;tgt.textContent=s;rate.hidden=false;};
+    [['Tepat semua',100],['Hampir',60],['Masih jauh',20]].forEach(([l,v])=>{const b=el('button','btn ghost sm',l);b.onclick=()=>{rate.hidden=true;record(v);};rate.append(b);});
+    box.append(h,el('p','small muted',set.ctx),audio,tgt,live,rec,reveal,rate,fb,nb);
+  }
+  function next(){cur=null;i++;if(i<set.s.length)show();else o.done(res());}
+  show();
+  return {collect:res};
+}
+
+/* ---------- task: Take an Interview ---------- */
+function interviewTask(box,set,o){
+  const qs=o.test?set.qs.slice(0,2):set.qs;let i=0,cur=null;const answers=[];
+  function show(){
+    const q=qs[i];box.innerHTML='';cur={q:q.q,a:'',sample:q.sample};
+    const h=el('div','qhead');const tm=el('span','timer');h.append(el('span',null,`Pertanyaan ${i+1} dari ${qs.length} · ${set.topic}`),tm);
+    const qt=el('div','qtext',q.q);qt.hidden=true;
+    const go=el('button','btn','Mulai menjawab');go.hidden=true;
+    const stop=el('button','btn ghost','Selesai menjawab');stop.hidden=true;
+    const live=el('div','partial');
+    const ta=el('textarea','big');ta.hidden=true;ta.style.minHeight='90px';ta.setAttribute('aria-label','Catatan jawaban');
+    ta.placeholder='Tanpa mikrofon: ucapkan jawabanmu dengan keras, lalu ketik poin-poinnya di sini (opsional) supaya bisa dinilai.';
+    const after=el('div');
+    let sess=null,iv=null,left=45,fin=false;
+    const audio=audioBlock([{w:'woman',t:q.q}],{test:o.test,label:'Dengarkan pertanyaan',skipLabel:'Tampilkan pertanyaan',onEnd:()=>{qt.hidden=false;go.hidden=false;}});
+    go.onclick=()=>{
+      hush();go.hidden=true;stop.hidden=false;
+      if(micAvailable())sess=micSession(t=>{live.textContent=t;});else ta.hidden=false;
+      const tick=()=>{if(!box.isConnected){clearInterval(iv);if(sess)sess.stop();return;}tm.textContent=`Sisa ${left} detik`;if(left<=0){finish();return;}left--;};
+      tick();iv=setInterval(tick,1000);
+    };
+    async function finish(){
+      if(fin)return;fin=true;clearInterval(iv);stop.hidden=true;tm.textContent='';
+      let heard='';if(sess){live.textContent='Memproses…';heard=await sess.stop();}
+      const mine=cur||{q:q.q,sample:q.sample};mine.a=[heard,ta.value.trim()].filter(Boolean).join(' ');
+      if(cur){answers.push(cur);cur=null;}
+      if(o.test){next();return;}
+      live.textContent='';ta.readOnly=true;
+      const ex=el('div','exp');ex.append(el('b',null,'Jawaban yang tercatat: '),document.createTextNode(mine.a||'(kosong; tidak apa-apa kalau kamu menjawab tanpa mikrofon)'));
+      const sm=el('details','m');sm.style.marginTop='10px';sm.append(el('summary',null,'Contoh jawaban'));const sb=el('div','body');sb.append(el('p',null,q.sample));sm.append(sb);
+      const nb=el('button','btn',i+1<qs.length?'Pertanyaan berikutnya':'Selesai');nb.style.marginTop='10px';nb.onclick=next;
+      after.append(ex,sm,nb);
+    }
+    stop.onclick=finish;
+    box.append(h,audio,qt,go,stop,live,ta,after);
+  }
+  function next(){i++;if(i<qs.length)show();else o.done({rubric:'interview',item:set,answers:answers.slice()});}
+  show();
+  return {collect:()=>{const a=answers.slice();if(cur)a.push(Object.assign({},cur));return {rubric:'interview',item:set,answers:a};}};
+}
+
+const RUN={
+ ctest:{n:1,f:(b,it,o)=>ctestTask(b,it[0],o)},
+ daily:{n:1,f:(b,it,o)=>readTask(b,it[0],'daily',o)},
+ acad:{n:1,f:(b,it,o)=>readTask(b,it[0],'acad',o)},
+ resp:{n:6,f:(b,it,o)=>respTask(b,it,o)},
+ conv:{n:1,f:(b,it,o)=>listenTask(b,it[0],o)},
+ ann:{n:1,f:(b,it,o)=>listenTask(b,it[0],o)},
+ talk:{n:1,f:(b,it,o)=>listenTask(b,it[0],o)},
+ build:{n:5,f:(b,it,o)=>buildTask(b,it,o)},
+ email:{n:1,f:(b,it,o)=>writeTask(b,it[0],'email',o)},
+ disc:{n:1,f:(b,it,o)=>writeTask(b,it[0],'disc',o)},
+ repeat:{n:1,f:(b,it,o)=>repeatTask(b,it[0],o)},
+ interview:{n:1,f:(b,it,o)=>interviewTask(b,it[0],o)}
+};
+
+/* ---------- rubric: AI rating or self-check ---------- */
+const SELF={
+ email:['Ketiga poin di tugas terjawab semua','Tujuan email jelas sejak kalimat pertama','Salam, nada, dan penutup sesuai penerimanya','Isinya runtut dan memakai kata penghubung','Hampir tidak ada kesalahan grammar atau ejaan'],
+ disc:['Posisiku jelas sejak kalimat pertama','Aku menanggapi minimal satu pendapat mahasiswa lain','Aku menambahkan alasan baru, bukan mengulang mereka','Ada satu contoh yang konkret','Minimal 100 kata dengan sedikit kesalahan grammar'],
+ interview:['Setiap jawaban langsung menjawab pertanyaan','Ada alasan yang jelas','Ada contoh atau pengalaman pribadi','Bicara cukup lancar tanpa jeda panjang','Pengucapan dan grammar cukup mudah dipahami']
+};
+function aiRatePrompt(kind,item,text){
+  const task=kind==='email'?`Task type: Write an Email (7 minutes).\nTask:\n${item.task}`
+    :kind==='disc'?`Task type: Writing for an Academic Discussion (10 minutes).\nProfessor (${item.prof.name}): ${item.prof.t}\n${item.posts.map(p=>p.name+': '+p.t).join('\n')}`
+    :'Task type: Speaking, Take an Interview. Below are the interview questions and the candidate\'s spoken answers as captured by speech-to-text (ignore missing punctuation and capitalization; some answers may be typed notes).';
+  return `You are an experienced TOEFL iBT rater using the new 2026 format. The candidate is an Indonesian teacher whose English is around CEFR B1.\n\n${task}\n\nCandidate's response:\n"""${text.slice(0,6000)}"""\n\nScore the response from 0 to 5 (half points allowed), judging task completion, development and organization, and language use${kind==='interview'?', fluency and relevance':', tone and register'}.\nReply in plain text, no markdown, no asterisks, with exactly these labels, each on its own line:\nSCORE: (number only)\nKEKUATAN: 1–2 kalimat dalam Bahasa Indonesia\nPERBAIKI: tiga koreksi terpenting, masing-masing satu baris "kalimat asli → perbaikan (alasan singkat dalam Bahasa Indonesia)"\nVERSI LEBIH BAIK: ${kind==='interview'?'a stronger model answer to the first question, in English, 60–90 words':'the full response rewritten at a high level in English, keeping the candidate\'s ideas'}\nTIP: satu saran latihan dalam Bahasa Indonesia`;
+}
+function rubricBox(kind,item,payload,onScore){
+  const w=el('div','rubric');
+  w.append(el('h3',null,kind==='email'?'Penilaian email':kind==='disc'?'Penilaian academic discussion':'Penilaian interview'));
+  const list=kind==='interview'?(payload||[]):null;
+  const text=list?list.map((x,i)=>`Q${i+1}: ${x.q}\nA${i+1}: ${x.a||'(no answer captured)'}`).join('\n\n'):(payload||'');
+  const hasAns=list?list.some(x=>x.a&&x.a.trim()):!!text.trim();
+  const res=el('p','xpgain');res.hidden=true;
+  const setScore=(sc,src)=>{sc=Math.max(0,Math.min(5,sc));res.hidden=false;res.textContent=`Nilai ${src}: ${fmtNum(sc)} dari 5 · perkiraan band ${fmtBand(1+sc)}`;if(onScore)onScore(sc);};
+  const ai=el('div','ai-only');const ab=el('button','btn sm','Nilai dengan AI');const st=el('div','status');const fb=el('div','feedback');ai.append(ab,st,fb);
+  if(!hasAns){ab.disabled=true;st.textContent=list?'Tidak ada jawaban yang tertangkap untuk dinilai AI. Pakai cek mandiri.':'Jawabannya masih kosong.';}
+  ab.onclick=async()=>{
+    const sample=await sampleP;if(!sample)return;
+    ab.disabled=true;st.textContent='Claude sedang menilai…';fb.textContent='';
+    try{
+      const {text:out}=await sample(aiRatePrompt(kind,item,text),{cache:false,onText:({text})=>{st.textContent='';fb.textContent=text;}});
+      fb.textContent=out;const m=out.match(/SCORE:\s*([0-5](?:[.,]\d)?)/i);
+      if(m)setScore(roundHalf(parseFloat(m[1].replace(',','.'))),'AI');else st.textContent='Skor tidak terbaca. Pakai cek mandiri di bawah.';
+    }catch(e){if(e.text)fb.textContent=e.text;st.textContent=errMsg(e);}
+    finally{ab.disabled=false;}
+  };
+  const sd=el('details','m');sd.append(el('summary',null,'Cek mandiri'));const sb=el('div','body');
+  const cbs=SELF[kind].map(t=>{const l=el('label','sess');const c=document.createElement('input');c.type='checkbox';l.append(c,el('span',null,t));sb.append(l);return c;});
+  const sbtn=el('button','btn ghost sm','Hitung nilaiku');sbtn.style.marginTop='10px';sbtn.onclick=()=>setScore(cbs.filter(c=>c.checked).length,'cek mandiri');sb.append(sbtn);sd.append(sb);
+  const md=el('details','m');md.append(el('summary',null,'Contoh jawaban'));const mb=el('div','body');
+  if(list){const asked=item.qs.filter(q=>list.some(a=>a.q===q.q));(asked.length?asked:item.qs).forEach(q=>{const p=el('p');p.append(el('b',null,q.q),document.createElement('br'),document.createTextNode(q.sample));mb.append(p);});}
+  else mb.append(el('div','doc',item.model));
+  md.append(mb);
+  w.append(ai,res,sd,md);
+  return w;
+}
+
+/* ---------- drills ---------- */
+function ibReward(key,pct){
+  recordScore('ib-'+key,pct);
+  const st=pct>=90?3:pct>=70?2:pct>=50?1:0;if(st>(S.stars.ibt||0)){S.stars.ibt=st;save();}
+  bump('quiz');gain(10+Math.round(pct/5)+st*5,`Latihan ${IB[key]} selesai`);
+  return st;
+}
+function drillIntro(host,key){
+  host.innerHTML='';const r=S.scores['ib-'+key];const unit=(key==='resp'||key==='build')?'soal':'set';
+  host.append(el('p','small muted',(r?`Terakhir ${r.last}% · terbaik ${r.best}% · ${r.n}× latihan · `:'')+`${ibBank(key).length} ${unit} di bank`));
+  const go=el('button','btn','Mulai latihan');go.onclick=()=>drillRun(host,key);host.append(go);
+}
+function drillRun(host,key,forced){
+  hush();host.innerHTML='';
+  const top=el('div','row');top.style.justifyContent='flex-end';const ex=el('button','btn ghost sm','Keluar');ex.onclick=()=>{hush();drillIntro(host,key);};top.append(ex);
+  const box=el('div');host.append(top,box);
+  RUN[key].f(box,forced||pickFrom(key,RUN[key].n),{test:false,done:r=>{top.remove();drillDone(host,key,r);}});
+}
+function drillDone(host,key,r){
+  hush();const after=el('div','rubric');
+  if(r.rubric){
+    bump('quiz');gain(20,`Latihan ${IB[key]} selesai`);
+    after.append(rubricBox(r.rubric,r.item,r.rubric==='interview'?r.answers:r.text,sc=>{
+      recordScore('ib-'+key,Math.round(sc/5*100));const st=sc>=4.5?3:sc>=3.5?2:sc>=2.5?1:0;if(st>(S.stars.ibt||0)){S.stars.ibt=st;save();}}));
+  }else{
+    const pct=r.max?Math.round(r.got/r.max*100):0;const st=ibReward(key,pct);
+    const bs=el('div','bigstars');for(let z=0;z<3;z++)bs.append(el('span',null,z<st?'★':'☆'));
+    after.append(bs,el('div','result-big',pct+'%'),el('p','muted',key==='repeat'?`Rata-rata ketepatan ${pct}%.`:`${r.got} dari ${r.max} benar.`));
+  }
+  const row=el('div','row');row.style.marginTop='12px';
+  const again=el('button','btn','Set berikutnya');again.onclick=()=>{drillRun(host,key);host.scrollIntoView({block:'start'});};
+  const back=el('button','btn ghost','Selesai');back.onclick=()=>drillIntro(host,key);
+  row.append(again,back);after.append(row);host.append(after);
+}
+
+/* ---------- mock test ---------- */
+let mockTimer=null;
+const MOCK=[
+ {id:'R',name:'Reading',min:11,desc:'Satu Complete the Words, satu teks Daily Life, dan satu Academic Passage. Pembahasan baru terbuka setelah mock selesai.',tasks:[['ctest',1],['daily',1],['acad',1]]},
+ {id:'L',name:'Listening',min:10,desc:'Audio diputar otomatis dan hanya sekali. Siapkan kertas untuk mencatat.',tasks:[['resp',5],['conv',1],['ann',1],['talk',1]]},
+ {id:'W',name:'Writing',min:12,desc:'Lima Build a Sentence, lalu satu email. Sisakan sekitar 7 menit untuk email.',tasks:[['build',5],['email',1]]},
+ {id:'S',name:'Speaking',min:7,desc:'Tujuh kalimat Listen and Repeat, lalu dua pertanyaan interview. Cari tempat yang tenang.',tasks:[['repeat',1],['interview',1]]}
+];
+function zeroResult(k,items){
+  if(k==='email')return {rubric:'email',item:items[0],text:''};
+  if(k==='interview')return {rubric:'interview',item:items[0],answers:[]};
+  const max=k==='ctest'?makeCtest(items[0].text).gaps.length:k==='repeat'?items[0].s.length:(k==='resp'||k==='build')?items.length:items[0].qs.length;
+  return {got:0,max,detail:[]};
+}
+function mockIntro(){
+  const host=$('#mockHost');if(!host)return;clearInterval(mockTimer);host.innerHTML='';
+  const b=el('button','btn','Mulai mock test');b.onclick=()=>mockStart(host);host.append(b);
+  if(S.ibt.mocks.length){
+    const h=el('h3',null,'Riwayat mock');h.style.marginTop='20px';host.append(h);
+    const tw=el('div','tw'),t=document.createElement('table'),hr=document.createElement('tr');
+    ['Tanggal','Reading','Listening','Writing','Speaking','Total'].forEach(x=>hr.append(el('th',null,x)));t.append(hr);
+    S.ibt.mocks.slice().reverse().forEach(m=>{const tr=document.createElement('tr');[m.d,fmtBand(m.R),fmtBand(m.L),fmtBand(m.W),fmtBand(m.S),fmtBand(m.o)].forEach(x=>tr.append(el('td',null,x)));t.append(tr);});
+    tw.append(t);host.append(tw);
+  }
+}
+function mockStart(host){
+  hush();clearInterval(mockTimer);
+  const out={R:[],L:[],W:[],S:[]};let si=0;
+  host.innerHTML='';
+  const bar=el('div','qhead');const secEl=el('span');const timeEl=el('span','timer');bar.append(secEl,timeEl);
+  const box=el('div');const quit=el('button','btn ghost sm','Hentikan mock');quit.style.marginTop='18px';
+  let armed=false;
+  quit.onclick=()=>{if(!armed){armed=true;quit.textContent='Klik sekali lagi untuk berhenti';setTimeout(()=>{armed=false;if(quit.isConnected)quit.textContent='Hentikan mock';},4000);return;}hush();mockIntro();};
+  host.append(bar,box,quit);
+  function section(){
+    const sec=MOCK[si],plan=sec.tasks.map(([k,n])=>({k,items:pickFrom(k,n)}));
+    let ti=0,ctl=null,closed=false,left=sec.min*60;
+    secEl.textContent=`Mock test · ${sec.name} (${si+1}/4)`;timeEl.textContent=`${sec.min}:00`;
+    box.innerHTML='';const go=el('button','btn',`Mulai ${sec.name} · ${sec.min} menit`);
+    box.append(el('h3',null,sec.name),el('p','muted',sec.desc),go);
+    go.onclick=()=>{startClock();runTask();};
+    function startClock(){
+      clearInterval(mockTimer);
+      const tick=()=>{if(!box.isConnected){clearInterval(mockTimer);return;}const v=Math.max(0,left);timeEl.textContent=`Sisa ${Math.floor(v/60)}:${String(v%60).padStart(2,'0')}`;if(left<=0){clearInterval(mockTimer);timeUp();return;}left--;};
+      tick();mockTimer=setInterval(tick,1000);
+    }
+    function runTask(){
+      if(closed)return;if(ti>=plan.length){finish();return;}
+      const {k,items}=plan[ti],my=ti;box.innerHTML='';
+      const tb=el('div');box.append(el('div','kicker',IB[k]),tb);
+      ctl=RUN[k].f(tb,items,{test:true,done:r=>{if(closed||my!==ti)return;out[sec.id].push(Object.assign({k},r));ti++;ctl=null;runTask();}});
+    }
+    function timeUp(){
+      if(closed)return;hush();
+      if(ti<plan.length){out[sec.id].push(Object.assign({k:plan[ti].k},ctl&&ctl.collect?ctl.collect():zeroResult(plan[ti].k,plan[ti].items)));ti++;}
+      while(ti<plan.length){out[sec.id].push(Object.assign({k:plan[ti].k},zeroResult(plan[ti].k,plan[ti].items)));ti++;}
+      toast(`Waktu ${sec.name} habis`);finish();
+    }
+    function finish(){if(closed)return;closed=true;clearInterval(mockTimer);hush();si++;if(si<MOCK.length)section();else{quit.remove();bar.remove();mockResults(host,out);}}
+  }
+  section();
+}
+function reviewNode(out){
+  const d=el('details','m');d.append(el('summary',null,'Pembahasan semua soal'));const b=el('div','body');d.append(b);
+  const name={R:'Reading',L:'Listening',W:'Writing',S:'Speaking'};
+  Object.keys(name).forEach(sec=>out[sec].forEach(r=>{
+    if(!r.detail||!r.detail.length)return;
+    b.append(el('h4',null,`${name[sec]} · ${IB[r.k]}`));
+    if(r.kind==='ctest'){const p=el('p','small');r.detail.forEach(x=>{p.append(el('span',x.ok?'hit':'miss',x.g.keep+(x.v||'…')));if(!x.ok)p.append(el('span','muted',` (${x.g.keep}${x.g.miss})`));p.append(document.createTextNode('   '));});b.append(p);return;}
+    if(r.kind==='build'){r.detail.forEach((x,i)=>{if(!x.correct)return;const p=el('div','small');p.style.padding='6px 0';p.append(el('div',x.ok?'ok':'bad',`${i+1}. ${x.ok?'Benar':'Belum tepat'}`),el('div',null,'Jawabanmu: '+x.yours),el('div','muted','Yang benar: '+x.correct));b.append(p);});return;}
+    if(r.kind==='repeat'){r.detail.forEach(x=>{const p=el('div','small');p.style.padding='4px 0';p.append(el('span',x.pct>=80?'ok':'bad',`${x.pct}%  `),document.createTextNode(x.s));b.append(p);});return;}
+    if(r.lines)b.append(transcriptNode(r.lines));
+    r.detail.forEach((x,i)=>{const it=x.it,p=el('div','small');p.style.cssText='padding:8px 0;border-bottom:1px solid var(--line)';
+      if(it.say)p.append(el('div','muted',`${WHO[it.w]||'Speaker'}: "${it.say}"`));
+      p.append(el('div',null,`${i+1}. ${it.q}`));
+      p.append(el('div',x.ok?'ok':'bad',`Jawabanmu: ${x.chosen==null?'(kosong)':L5[x.chosen]+'. '+it.o[x.chosen]} · kunci: ${L5[it.a]}. ${it.o[it.a]}`));
+      if(it.e)p.append(el('div','muted',it.e));b.append(p);});
+  }));
+  return d;
+}
+function mockResults(host,out){
+  hush();host.innerHTML='';
+  const tally=a=>{let g=0,m=0;a.forEach(r=>{if(!r.rubric){g+=r.got||0;m+=r.max||0;}});return m?Math.round(g/m*100):0;};
+  const rp=tally(out.R),lp=tally(out.L),wp=tally(out.W),sp=tally(out.S);
+  const rec={d:dkey(new Date()),R:bandOf(rp),L:bandOf(lp),W:null,S:null,o:null};
+  S.ibt.mocks.push(rec);S.ibt.mocks=S.ibt.mocks.slice(-10);save();
+  bump('quiz');gain(60,'Mock test TOEFL selesai');
+  const row=el('div','bandrow'),note=el('p','small muted');
+  const draw=()=>{row.innerHTML='';[['Reading',rec.R],['Listening',rec.L],['Writing',rec.W],['Speaking',rec.S],['Total',rec.o]].forEach(([n,v])=>{const c=el('div');c.append(el('b',null,fmtBand(v)),el('span',null,n));row.append(c);});
+    note.textContent=rec.o!=null?`Perkiraan band total ${fmtBand(rec.o)}, kira-kira setara ${legacy(rec.o)} pada skala lama 0–120. Ini perkiraan kasar dari aplikasi, bukan konversi resmi ETS.`
+      :`Reading ${rp}% benar, Listening ${lp}% benar. Nilai email dan jawaban interview di bawah untuk melengkapi band Writing, Speaking, dan total.`;};
+  const update=()=>{if(rec.W!=null&&rec.S!=null)rec.o=roundHalf((rec.R+rec.L+rec.W+rec.S)/4);save();draw();};
+  draw();
+  const wr=out.W.find(r=>r.rubric)||{item:TD.email[0],text:''};
+  const sr=out.S.find(r=>r.rubric)||{item:TD.interview[0],answers:[]};
+  host.append(el('h3',null,'Hasil mock test'),row,note,el('p','small muted',`Build a Sentence ${wp}% benar · Listen and Repeat ${sp}% tepat.`));
+  host.append(rubricBox('email',wr.item,wr.text,sc=>{rec.W=roundHalf((bandOf(wp)+1+sc)/2);update();}));
+  host.append(rubricBox('interview',sr.item,sr.answers,sc=>{rec.S=roundHalf((bandOf(sp)+1+sc)/2);update();}));
+  const rv=reviewNode(out);rv.style.marginTop='18px';host.append(rv);
+  const r2=el('div','row');r2.style.marginTop='16px';
+  const again=el('button','btn','Mock lagi');again.onclick=()=>mockStart(host);
+  const back=el('button','btn ghost','Kembali');back.onclick=mockIntro;
+  r2.append(again,back);host.append(r2);
+}
+
+/* ---------- program, stats, sub-tabs ---------- */
+const PLAN=[
+ {w:'Minggu 1 · Kenali format',s:[
+  'Baca strategi Reading. Kerjakan 1 set Complete the Words dan 1 set Read in Daily Life.',
+  'Baca strategi Listening. Kerjakan Listen and Choose a Response dan 1 Conversation.',
+  'Baca strategi Writing. Kerjakan Build a Sentence, lalu 10 soal Grammar ITP.',
+  'Baca strategi Speaking. Kerjakan 1 set Listen and Repeat dan ulangi kalimat yang di bawah 80%.',
+  'Kerjakan 1 Academic Passage dan 1 Announcement. Tulis 5 kata baru beserta contoh kalimatnya.']},
+ {w:'Minggu 2 · Strategi per tipe soal',s:[
+  'Complete the Words 2 set. Catat setiap kesalahan ejaan.',
+  '1 Academic Talk sambil mencatat, lalu bandingkan catatanmu dengan transkripnya.',
+  'Write an Email dengan timer 7 menit, lalu bandingkan dengan contoh jawaban.',
+  'Take an Interview 1 set dengan pola Answer, Reason, Example.',
+  'Mock test pertama. Catat band setiap section sebagai titik awal.']},
+ {w:'Minggu 3 · Kecepatan dan ketepatan',s:[
+  '2 Academic Passage, masing-masing maksimal 6 menit.',
+  'Listening campuran: Conversation, Announcement, dan Academic Talk tanpa memutar ulang.',
+  'Write for an Academic Discussion dengan timer 10 menit, minimal 100 kata.',
+  'Listen and Repeat 2 set dan Build a Sentence 2 putaran.',
+  'Ulangi tipe soal dengan skor terendah. Di versi claude.ai, buat set baru dengan AI.']},
+ {w:'Minggu 4 · Simulasi',s:[
+  'Mock test kedua, lalu bandingkan dengan mock pertama.',
+  'Dua latihan untuk section dengan band terendah.',
+  'Write an Email dan Academic Discussion masing-masing satu, dengan timer penuh.',
+  'Take an Interview 2 set. Kurangi jeda panjang dan kata pengisi seperti "um".',
+  'Mock test ketiga. Targetkan naik setengah band dari mock pertama.']}
+];
+function renderPlan(){
+  const h=$('#ibPlan');if(!h)return;h.innerHTML='';let n=0;
+  PLAN.forEach(wk=>{const d=el('div','week');d.append(el('h4',null,wk.w));
+    wk.s.forEach(t=>{n++;const id='s'+n,row=el('label','sess'),cb=document.createElement('input');cb.type='checkbox';cb.checked=!!S.ibt.plan[id];
+      cb.onchange=()=>{S.ibt.plan[id]=cb.checked?1:0;save();if(cb.checked&&!S.ibt.planXP[id]){S.ibt.planXP[id]=1;gain(15,'Sesi program English');}renderIbtStats();};
+      row.append(cb,el('span','n',String(n).padStart(2,'0')),el('span',null,t));d.append(row);});
+    h.append(d);});
+}
+function renderIbtStats(){
+  const h=$('#ibStats');if(!h)return;h.innerHTML='';
+  const total=PLAN.reduce((a,w)=>a+w.s.length,0),done=Object.values(S.ibt.plan).filter(Boolean).length;
+  const last=S.ibt.mocks[S.ibt.mocks.length-1],st=S.stars.ibt||0;
+  const box=(big,label,pct,cls)=>{const c=el('div','stat');const b=el('b',cls||null,big);c.append(b,el('span','small muted',label));if(pct!=null){const bar=el('div','bar'),i=el('i');i.style.width=pct+'%';bar.append(i);c.append(bar);}h.append(c);};
+  box(`${done}/${total}`,'sesi program selesai',Math.round(done/total*100));
+  box(last?(last.o!=null?fmtBand(last.o):`R ${fmtBand(last.R)} · L ${fmtBand(last.L)}`):'–',last?'band mock terakhir':'belum ada mock test',null);
+  box('★'.repeat(st)+'☆'.repeat(3-st),'bintang English Island',null,'stars');
+}
+function showSub(id){
+  hush();
+  $$('.subtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.sub===id?'true':'false'));
+  $$('.sub').forEach(s=>s.classList.toggle('on',s.id==='sub-'+id));
+  S.ibt.sub=id;save();if(id==='plan')renderIbtStats();
+}
+$$('.subtabs button').forEach(b=>b.onclick=()=>showSub(b.dataset.sub));
+function updateAudioNote(){const n=$('#audioNote');if(n)n.textContent=tts?'Audio memakai suara Claude. Seperti tes asli, soal baru muncul setelah audio selesai.':synth?'Audio memakai suara bawaan browser. Seperti tes asli, soal baru muncul setelah audio selesai. Suara yang lebih natural ada di versi claude.ai.':'Perangkat ini tidak bisa memutar suara, jadi transkripnya akan ditampilkan.';}
+function updateMicNote(){const n=$('#micNote');if(n)n.textContent=dict?'Mikrofon memakai fitur dikte Claude. Izinkan akses mikrofon saat diminta.':SR?'Mikrofon memakai pengenal suara browser (paling stabil di Chrome atau Edge). Izinkan akses mikrofon saat diminta.':'Browser ini tidak punya pengenal suara. Kamu tetap bisa latihan: ucapkan dengan keras, lalu nilai sendiri.';}
+
+/* ---------- AI: new reading / listening sets ---------- */
+const IBGEN={
+ resp:'8 items of "Listen and Choose a Response". Each item is one short spoken sentence (a question, request, suggestion, complaint or piece of news) said by "woman" or "man" in a campus or daily-life setting, with 4 written responses: exactly one is a natural, logical reply, and the wrong ones reuse words or sounds from the sentence but do not fit.',
+ conv:'one "Listen to a Conversation" item: a natural campus conversation of 6–9 short turns between "woman" and "man" about a practical problem and its solution, then 2–3 questions (purpose, detail, inference or what a speaker implies).',
+ ann:'one "Listen to an Announcement" item: a campus or class announcement of 70–110 words read by one speaker ("narr" or "prof"), then 2 questions (purpose, and a detail or what listeners should do).',
+ talk:'one "Listen to an Academic Talk" item: a short introductory university talk by "prof" in 3 parts (one object per part in "lines", 200–280 words in total) on a topic in science, history, technology, the arts or social science, then 4 questions (main idea, detail, function of an example, inference).',
+ daily:'one "Read in Daily Life" item: a short real-life text of 60–110 words (an email, notice, text-message chat, schedule, advertisement or poster; use line breaks where natural) and 2–3 questions (purpose, detail, inference).',
+ acad:'one "Read an Academic Passage" item: an original academic passage of 230–300 words in 3 paragraphs separated by a blank line, on an introductory university topic, then 5 questions (main idea, vocabulary in context, detail, reference, and inference or author\'s purpose or NOT/EXCEPT).'
+};
+const IBSHAPE={
+ resp:'[{"w":"woman","say":"...","o":["...","...","...","..."],"a":0,"e":"..."}]',
+ listen:'{"title":"...","lines":[{"w":"woman","t":"..."}],"qs":[{"q":"...","o":["...","...","...","..."],"a":0,"e":"..."}]}',
+ read:'{"title":"...","text":"...","qs":[{"q":"...","o":["...","...","...","..."],"a":0,"e":"..."}]}'
+};
+const okQ=q=>q&&Array.isArray(q.o)&&q.o.length===4&&q.o.every(x=>typeof x==='string'&&x.trim())&&Number.isInteger(q.a)&&q.a>=0&&q.a<4;
+const cleanQ=q=>({q:String(q.q),o:q.o.map(String),a:q.a,e:String(q.e||'')});
+async function ibGenerate(k,btn,st){
+  const sample=await sampleP;if(!sample)return null;
+  btn.disabled=true;st.textContent='Claude sedang menulis naskah dan soal… (bisa 20–60 detik)';
+  const isRead=k==='daily'||k==='acad';
+  const prev=ibBank(k).map(x=>x.title||x.say).slice(-30).join('; ');
+  const prompt=`Create ORIGINAL practice material in the style of the TOEFL iBT test (new 2026 format) for an Indonesian adult learner at CEFR B1–B2. Make ${IBGEN[k]} Use natural, modern English. Vary the position of the correct answer. Avoid these existing topics: ${prev}. Each explanation "e" is one short sentence in Bahasa Indonesia that points to the evidence.${isRead?'':' Allowed speaker values for "w": woman, man, prof, narr, student.'} Reply ONLY with JSON in exactly this shape: ${k==='resp'?IBSHAPE.resp:isRead?IBSHAPE.read:IBSHAPE.listen}`;
+  try{
+    const data=await sample.json(prompt,{cache:false});let add=[];
+    if(k==='resp')add=(Array.isArray(data)?data:[]).filter(x=>x&&typeof x.say==='string'&&x.say.trim()&&okQ(x)).map(x=>({w:x.w==='man'?'man':'woman',say:x.say,o:x.o.map(String),a:x.a,e:String(x.e||'')}));
+    else if(data&&Array.isArray(data.qs)){
+      const qs=data.qs.filter(q=>q&&typeof q.q==='string'&&okQ(q)).map(cleanQ);const title=String(data.title||'Set baru');
+      if(isRead){if(typeof data.text==='string'&&data.text.trim()&&qs.length)add=[{title,text:data.text,qs,ai:1}];}
+      else{const lines=(Array.isArray(data.lines)?data.lines:[]).filter(l=>l&&typeof l.t==='string'&&l.t.trim()).map(l=>({w:VOICE[l.w]?l.w:'narr',t:l.t}));if(lines.length&&qs.length)add=[{title,lines,qs,ai:1}];}
+    }
+    if(!add.length){st.textContent='Hasilnya tidak valid. Klik lagi untuk mencoba.';return null;}
+    S.extra['ib-'+k]=((S.extra['ib-'+k]||[]).concat(add)).slice(-40);save();
+    st.textContent=`Set baru masuk ke latihan ${IB[k]}. Soal buatan AI bisa saja keliru, jadi baca pembahasannya dengan kritis.`;
+    const host=document.querySelector(`[data-ib="${k}"]`);if(host&&!host.querySelector('.qhead,.doc,.passage'))drillIntro(host,k);
+    return add;
+  }catch(e){st.textContent=errMsg(e);return null;}
+  finally{btn.disabled=false;}
+}
+function genUI(sel,btn,st,go){
+  const b=$(btn);if(!b)return;
+  b.onclick=async()=>{const k=$(sel).value;$(go).innerHTML='';const add=await ibGenerate(k,b,$(st));
+    if(add&&add.length){const g=el('button','btn ghost sm','Kerjakan set ini');g.style.marginTop='8px';
+      g.onclick=()=>{const host=document.querySelector(`[data-ib="${k}"]`);if(!host)return;drillRun(host,k,add.slice(0,RUN[k].n));host.scrollIntoView({block:'start'});$(go).innerHTML='';};$(go).append(g);}};
+}
+genUI('#genR','#genRBtn','#genRSt','#genRGo');genUI('#genL','#genLBtn','#genLSt','#genLGo');
 
 /* ---------- stats ---------- */
 function renderStats(){renderHud();renderQuests();renderMap();renderBadges();}
@@ -1068,22 +2307,25 @@ async function send(){
 $('#sendBtn').onclick=send;
 $('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
 
-/* dictation */
-let dict=null,listening=false;
+/* dictation: one set of handlers; a speaking task borrows it through dictSink */
+let listening=false;
 if(hasClaude){
   claude.use('dictation').then(d=>{
-    dict=d;if(!d)return;const mic=$('#micBtn');mic.hidden=false;
-    d.onPartial(({text})=>{$('#partial').textContent=text||'';});
-    d.onFinal(({text})=>{const i=$('#chatInput');if(text)i.value=(i.value?i.value.trimEnd()+' ':'')+text;$('#partial').textContent='';});
-    d.onState(({state})=>{listening=state==='listening';mic.textContent=listening?'Berhenti':'Bicara';if(!listening)$('#partial').textContent='';});
+    dict=d;updateMicNote();if(!d)return;const mic=$('#micBtn');mic.hidden=false;
+    d.onPartial(({text})=>{if(dictSink){dictSink.partial(text);return;}$('#partial').textContent=text||'';});
+    d.onFinal(({text})=>{if(dictSink){dictSink.final(text);return;}const i=$('#chatInput');if(text)i.value=(i.value?i.value.trimEnd()+' ':'')+text;$('#partial').textContent='';});
+    d.onState(({state})=>{const on=state==='listening';if(dictSink){dictSink.state(on);return;}listening=on;mic.textContent=listening?'Berhenti':'Bicara';if(!listening)$('#partial').textContent='';});
     mic.onclick=()=>{if(listening){d.stop().catch(()=>{});return;}d.start().catch(e=>{if(e&&e.code==='not_granted')mic.hidden=true;});};
   }).catch(()=>{});
-  claude.use('tts').then(t=>{tts=t;renderListening();if(t)renderChat();else $('#ttsNote').textContent='Audio tidak tersedia di perangkat ini, jadi baca transkripnya lalu jawab. Untuk latihan listening yang sebenarnya, minta temanmu membacakannya.';}).catch(()=>{});
+  claude.use('tts').then(t=>{tts=t;updateAudioNote();if(t)renderChat();}).catch(()=>{});
 }
 
 /* ---------- init ---------- */
-$$('[data-quiz]').forEach(h=>{const k=h.dataset.quiz;if(k==='reading'){const b=el('button','btn','Jawab 5 soal reading');b.onclick=()=>practice(h,'reading',5);h.append(b);}else quizIntro(h,k);});
-renderListening();renderChat();renderPhrases();countdown();renderStats();
+$$('[data-quiz]').forEach(h=>quizIntro(h,h.dataset.quiz));
+$$('[data-ib]').forEach(h=>drillIntro(h,h.dataset.ib));
+renderPlan();renderIbtStats();mockIntro();updateAudioNote();updateMicNote();
+showSub(['plan','read','listen','write','speak','mock','gram'].includes(S.ibt.sub)?S.ibt.sub:'plan');
+renderChat();renderPhrases();countdown();renderStats();
 showTab(['home','twk','tiu','tkp','snt','toefl','chat'].includes(S.tab)?S.tab:'home');
 if(!hasClaude)disableAI();
 })();
